@@ -58,7 +58,7 @@ description: LoadGenHub 에 부하 테스트 회차를 걸고, 끝나기를 기�
    - sleep 이 끝나 세션이 깨어나면 `get_task_detail` 을 부릅니다. 상태가 아직 `Running` 이면 `sleep 60` 을 한 번 더 걸고, 세 번 넘게 그러면 사용자에게 알립니다.
    - 백그라운드 sleep 은 세션이 닫히면 같이 사라집니다. 사용자가 세션을 닫겠다고 하면 6 처럼 끝냅니다.
 8. 끝나면 `capture_stop` 을 부르고 `mysql_capture` 를 `true` 로 바꿉니다. 이 값이 `started` 로 남아 있으면 통계를 닫지 않은 것이니 다음 세션이 이어 갈 때 여기부터 합니다. `get_task_detail` 의 `startedAt`, `completedAt` 으로 `run.md` 의 구간을 채웁니다. 상태가 `Completed` 가 아니면(`Failed`, `Canceled`, `PartiallyFailed`) 상태를 그대로 적고, `results` 의 에이전트별 `errorMessage` 에 실패 사유가 있는지 봅니다. 4-1 에서 등록한 LoadGenalyzer 회차는 `load-genalyzer-alert-start-test` 6단계대로 `announce` 의 `end` 로 종료를 알리고, 실제 종료가 예정과 다르면 `save_run` 의 `ended_at` 으로 구간을 고치고, 아니면 `collect_run` 으로 지표를 다시 뜹니다.
-9. 사용자에게 태스크 번호, 구간(KST 와 UTC), 상태를 알립니다. 분석은 `load-hub-report` 가 합니다. 사용자가 보고서를 요청한 회차면 이어서 `load-hub-report` 를 부르고, 그 스킬의 9-1단계와 10단계대로 LoadGenalyzer 에 기록하고 HTML 보고서를 PageDrive 에 올려 두 주소를 알립니다(PageDrive 는 2026-10-06, LoadGenalyzer 는 2026-10-14 사용자 결정, 둘 다 묻지 않고 항상).
+9. 사용자에게 태스크 번호, 구간(KST 와 UTC), 상태를 알립니다. 분석은 `load-hub-report` 가 합니다. `load-test-start` 로 건 회차면 여기서 멈추지 않고 `load-test-record` 로 넘깁니다(회차가 작거나 짧아도 같습니다). 사용자가 보고서를 요청한 회차면 이어서 `load-hub-report` 를 부르고, 그 스킬의 9-1단계와 10단계대로 LoadGenalyzer 에 기록하고 HTML 보고서를 PageDrive 에 올려 두 주소를 알립니다(PageDrive 는 2026-10-06, LoadGenalyzer 는 2026-10-14 사용자 결정, 둘 다 묻지 않고 항상).
 
 ## 절차: 중단
 
