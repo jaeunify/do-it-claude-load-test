@@ -35,7 +35,7 @@ description: LoadGenHub 에 부하 테스트 회차를 걸고, 끝나기를 기�
 `add_task` 의 값은 이렇게 채웁니다.
 
 - `program`, `arguments`: 마지막 완료 회차의 값을 틀로 씁니다(지금은 `./scripts/LoadGen`, `--environment=load ...`). 인자 문자열에서 `--user_count=`, `--scenario_path=` 를 요청 값으로 바꾸고, 없으면 덧붙입니다. LoadGen 이 받는 이름은 `user_count`, `scenario_path`, `rampup_step`, `rampup_interval`, `duration_min`, `world_id`, `user_prefix` 입니다.
-- `agent_ids`: 사용자가 정하지 않으면 연결된 에이전트 전체입니다. 허브는 연결되지 않은 ID 를 말없이 빼므로 등록 뒤 `get_task_detail` 의 `results` 로 대상을 확인합니다.
+- `agent_ids`: `load-test-start` 0단계에서 사용자가 이 대화 안에서 쓰라고 승인한 에이전트만 넣습니다. 승인이 없으면 연결된 에이전트를 이름과 IP 와 함께 보이고 묻습니다. 허브에 연결돼 있다는 것만으로 이번 테스트의 장비라고 보지 않습니다. 허브는 연결되지 않은 ID 를 말없이 빼므로 등록 뒤 `get_task_detail` 의 `results` 로 대상을 확인합니다.
 - `duration_seconds`: 분에 60을 곱합니다. 60~2592000 만 받습니다.
 - `scheduled_at`: 예약이면 `2026-10-21T22:00:00+09:00` 처럼 시간대를 붙입니다. 날짜도 줄 수 있습니다. 지금 걸면 비웁니다. 허브가 5초 뒤 시작합니다.
 - `agent_start_interval_seconds`: 에이전트를 시차를 두고 띄울 때만 줍니다. 기본은 동시 시작입니다.
