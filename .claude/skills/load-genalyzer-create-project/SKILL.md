@@ -5,6 +5,8 @@ description: LoadGenalyzer에 새 프로젝트를 만듭니다. "프로젝트 �
 
 # 프로젝트 생성
 
+> **사용자에게 물을 때는 질문 카드(`AskUserQuestion`)로 묻습니다.** 글로 번호 붙인 질문을 늘어놓지 않습니다. 카드 한 번에 4개까지, 질문마다 선택지 2~4개(찾아낸 값은 선택지로, 정할 수 없는 값은 "기타"), 질문은 그것만 읽어도 알게 씁니다. 자세한 규칙은 `load-test-start` 의 "사용자에게 묻는 법 (카드)"입니다(사용자 결정 2026-12-08).
+
 > 아래의 도구 이름은 LoadGenalyzer MCP의 것입니다. 이 PC에서는 `load_loadgenalyzer` 서버(또는 MCP Hub의 `load/loadgenalyzer`)의 같은 이름 도구를 씁니다.
 
 프로젝트는 회차, 수집 지표, 색 기준, 연결(Prometheus, Grafana, LoadGenHub)을 따로 갖는 단위입니다. 만드는 도구는 `save_project` 하나이고, 이 문서는 무엇을 어떤 순서로 묻고 넣는지를 적습니다. 인자 하나하나의 뜻은 `save_project` 설명에 있습니다.

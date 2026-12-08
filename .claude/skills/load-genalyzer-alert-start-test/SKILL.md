@@ -5,6 +5,8 @@ description: 방금 시작한 부하 테스트를 LoadGenalyzer 에 알립니다
 
 # 테스트 시작 알리기 (종료, 공지 포함)
 
+> **사용자에게 물을 때는 질문 카드(`AskUserQuestion`)로 묻습니다.** 글로 번호 붙인 질문을 늘어놓지 않습니다. 카드 한 번에 4개까지, 질문마다 선택지 2~4개(찾아낸 값은 선택지로, 정할 수 없는 값은 "기타"), 질문은 그것만 읽어도 알게 씁니다. 자세한 규칙은 `load-test-start` 의 "사용자에게 묻는 법 (카드)"입니다(사용자 결정 2026-12-08).
+
 > 아래의 도구 이름은 LoadGenalyzer MCP 의 것입니다. 이 PC 에서는 `load_loadgenalyzer` 서버(또는 MCP Hub 의 `load/loadgenalyzer`)의 같은 이름 도구를 씁니다. 허브 값은 LoadGenHub MCP(`load_hub`, MCP Hub 의 `load/loadgenhub`)로 읽습니다.
 >
 > 뷰어 코드: `C:\Workspaces\load-test\loadgenalyzer` (`Mcp/LoadGenalyzerTools.cs` 의 `announce`, `Live/LiveMonitor.cs`). 2026-12-04 에 `announce` 와 `save_run` 의 구간 고치기를 더했습니다. 뷰어에 아직 배포되지 않았으면 `announce` 가 없다는 오류가 납니다. 그때는 알림을 건너뛰고 회차 등록만 하며 사용자에게 배포가 필요하다고 알립니다.

@@ -5,6 +5,8 @@ description: 이미 만든 LoadGenalyzer 회차에 테스트 결과를 기록합
 
 # 테스트 기록
 
+> **사용자에게 물을 때는 질문 카드(`AskUserQuestion`)로 묻습니다.** 글로 번호 붙인 질문을 늘어놓지 않습니다. 카드 한 번에 4개까지, 질문마다 선택지 2~4개(찾아낸 값은 선택지로, 정할 수 없는 값은 "기타"), 질문은 그것만 읽어도 알게 씁니다. 자세한 규칙은 `load-test-start` 의 "사용자에게 묻는 법 (카드)"입니다(사용자 결정 2026-12-08).
+
 > 아래의 도구 이름은 LoadGenalyzer MCP의 것입니다. 이 PC에서는 `load_loadgenalyzer` 서버(또는 MCP Hub의 `load/loadgenalyzer`)의 같은 이름 도구를 씁니다.
 
 회차는 이미 있고(없으면 `load-genalyzer-create-test` 스킬로 먼저 만듭니다), 여기서는 그 회차가 **무엇을 보여 줬는지**를 남깁니다. 도구 인자의 뜻은 각 도구 설명에 있고, 보고서 HTML의 모양은 `save_run` 설명의 `report` 부분에 있습니다.

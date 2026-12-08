@@ -5,6 +5,8 @@ description: 부하 회차 하나의 구간을 받아 로그 DB(PostgreSQL std_l
 
 # PostgreSQL 로그 분석
 
+> **사용자에게 물을 때는 질문 카드(`AskUserQuestion`)로 묻습니다.** 글로 번호 붙인 질문을 늘어놓지 않습니다. 카드 한 번에 4개까지, 질문마다 선택지 2~4개(찾아낸 값은 선택지로, 정할 수 없는 값은 "기타"), 질문은 그것만 읽어도 알게 씁니다. 자세한 규칙은 `load-test-start` 의 "사용자에게 묻는 법 (카드)"입니다(사용자 결정 2026-12-08).
+
 > **최우선 목표: 로직 스레드의 틱은 언제나 50ms 안입니다** (CLAUDE.md, 2026-10-07). 이 스킬의 모든 판정과 제안은 이 목표 다음입니다. 50ms 를 넘은 틱이 하나라도 있으면 그 회차는 목표 미달이고, 전송 지연은 우선순위가 낮습니다.
 
 부하 환경 로그 DB `std_log` 를 `load_postgres` MCP(`execute_sql`, unrestricted)로 읽어 회차 하나를 판정합니다. 서버 로그는 `server_log`, LoadGen 로그는 `loadgen_log` 입니다. 이 스킬의 값은 질의가 아니라 **오류를 소음과 실제 실패로 가르는 규칙**에 있습니다. 규칙은 `references/rules.md`, 질의는 `references/queries.md` 에 있습니다.
