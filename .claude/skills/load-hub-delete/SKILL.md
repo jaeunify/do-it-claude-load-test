@@ -1,6 +1,6 @@
 ---
 name: load-hub-delete
-description: Claude 가 쓴 부하 회차 분석이 틀렸을 때 그 분석을 거둔다. 로컬 보고서(md, HTML)를 지우고, LoadGenalyzer 회차의 결론 블록과 Claude 가 단 메모를 지운다. PageDrive 는 건드리지 않는다. "76번 분석 지워줘", "이 보고서 틀렸어 삭제해", "분석 결과 거둬줘", "LoadGenalyzer 결론 지워줘" 같은 요청에 쓴다. 분석을 고쳐 다시 쓰는 것은 load-hub-report 의 몫이다.
+description: Claude 가 쓴 부하 회차 분석이 틀렸을 때 그 분석을 거둔다. 로컬 보고서(md, HTML)를 지우고, LoadGenalyzer 회차에 Claude 가 올린 보고서, 결과 문장, 메모를 지운다. PageDrive 는 건드리지 않는다. "76번 분석 지워줘", "이 보고서 틀렸어 삭제해", "분석 결과 거둬줘", "LoadGenalyzer 보고서 지워줘" 같은 요청에 쓴다. 분석을 고쳐 다시 쓰는 것은 load-hub-report 의 몫이다.
 ---
 
 # 회차 분석 삭제
@@ -12,7 +12,7 @@ description: Claude 가 쓴 부하 회차 분석이 틀렸을 때 그 분석을 
 | 자리 | 지우는 것 | 남기는 것 |
 |---|---|---|
 | 로컬 | 보고서 md, HTML (Docs/perf 와 회차 폴더 두 곳) | run.md, 결과 파일, series.json, profile, memory |
-| LoadGenalyzer | 결론 블록 전체, 작성자가 Claude 인 메모 | 회차, 의도, 판정, 사람이 단 메모 |
+| LoadGenalyzer | Claude 가 올린 보고서, 결과 문장(`result`), 작성자가 Claude 인 메모 | 회차, 의도, 판정, 사람이 올린 보고서, 사람이 단 메모 |
 | PageDrive | 없음 | 올린 파일 전부 |
 
 PageDrive 는 삭제(휴지통) API 를 찾지 못해 건드리지 않습니다(사용자 결정 2026-10-07). 기록에 주소가 있으면 사용자에게 보여 주기만 합니다.
@@ -36,14 +36,15 @@ PageDrive 는 삭제(휴지통) API 를 찾지 못해 건드리지 않습니다(
 1. **대상을 모읍니다.** 아래 다섯을 찾아 목록으로 만듭니다.
    - 로컬 보고서: run.md 머리의 `report:` 경로(md)와 같은 이름의 `.html`, 회차 폴더의 `report.md`, `report.html`. 없는 파일은 "없음" 으로 적습니다.
    - LoadGenalyzer 회차: run.md 의 `loadgenalyzer:` 주소의 번호. 없으면 `list_runs` 에서 label 이 허브 번호와 같거나 구간이 겹치는 회차입니다. 못 찾으면 이 자리는 건너뛰고 그렇게 적습니다.
-   - 결론 블록: `get_run` 의 `conclusion` 블록 수와 블록마다 첫 줄(text 는 앞 40자, group 은 tag 와 line).
+   - 보고서: `get_run` 의 `reports` 에서 `by` 가 `Claude` 인 것의 id 와 제목. 다른 회차에도 이어진 보고서(`runs` 가 여럿)는 지우면 그 회차들에서도 사라지므로 따로 표시합니다.
+   - 결과 문장: `get_run` 의 `result` 앞 40자.
    - Claude 메모: `get_run` 의 `memos` 에서 `author` 가 `Claude` 인 메모의 번호, 자리(anchor 의 metric), 본문 앞 40자, 코멘트 수.
-   - PageDrive 주소: `LoadGenTestServer/Docs/perf/pagedrive-uploads.tsv` 에서 파일 이름이 보고서 html 과 같은 줄. 지우지 않고 보여 주기만 합니다.
+   - PageDrive 주소: run.md 머리의 `pagedrive:` 줄. 지우지 않고 보여 주기만 합니다.
 2. **목록을 보여 주고 동의를 받습니다.** 위 표의 모양으로 "지울 것" 과 "남는 것" 을 나눠 보입니다. 사람이 코멘트를 단 Claude 메모가 있으면 그 메모를 지울지 따로 묻습니다. 동의가 없으면 아무것도 지우지 않고 끝냅니다.
 3. **LoadGenalyzer 를 먼저 지웁니다.** 로컬보다 먼저 하는 이유는 되돌릴 수 없는 쪽이 실패하면 로컬을 그대로 두고 멈추기 위해서입니다.
-   1. 결론 블록이 있으면 `save_run` 에 `run_id` 와 `conclusion: []` 을 주어 모두 지웁니다. 결론의 일부만 틀린 경우는 이 스킬이 아니라 수정이고, 그때는 `get_run` 의 `conclusion` 에서 틀린 블록만 빼고 `save_run` 의 `conclusion` 으로 다시 씁니다.
+   1. Claude 보고서마다 `save_run` 에 `run_id`, `report_id`, `report: ""` 를 주어 지웁니다. 결과 문장은 `save_run` 에 `result: ""` 로 지웁니다. 보고서의 일부만 틀린 경우는 이 스킬이 아니라 수정이고, 그때는 고친 보고서 전체를 같은 `report_id` 로 다시 올립니다(`load-hub-report` 9-1).
    2. Claude 메모마다 `delete_memo` 를 부릅니다.
-   3. `get_run` 을 다시 읽어 결론이 비었고 Claude 메모가 남지 않았는지 확인합니다.
+   3. `get_run` 을 다시 읽어 Claude 보고서와 결과 문장, Claude 메모가 남지 않았는지 확인합니다.
 4. **로컬 보고서를 지웁니다.** git 이 추적하는 파일은 `git rm -q <파일>`, 추적하지 않는 파일은 `rm` 으로 지웁니다. run.md 와 결과 파일은 남깁니다.
 5. **run.md 를 고칩니다.** 머리의 `report:` 줄과 그 아래 `loadgenalyzer:`, `pagedrive:` 줄을 지우고 `report_deleted: <YYYY-MM-DD> <지운 이유 한 줄>` 을 더합니다. PageDrive 에 올린 주소가 있었으면 `pagedrive_left: <주소>` 로 남깁니다. 다음 보고서 스킬이 이 회차를 비교 기준으로 쓰지 않게 하려는 표시입니다.
 6. **다른 문서에 남은 자리를 찾습니다.** `grep -rn "<보고서 파일 이름>" LoadGenTestServer/Docs` 로 보고서를 가리키는 곳(결정 현황판 `decisions.md`, 설계 문서)을 찾아 목록만 보여 줍니다. 고칠지는 사용자에게 묻습니다.
