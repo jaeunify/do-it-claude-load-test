@@ -1,6 +1,6 @@
 # pglog.md 틀
 
-회차 폴더 `LoadGenTestServer/Docs/perf/runs/<YYYY-MM-DD-HHMM>/pglog.md` 에 씁니다. 머리의 YAML 은 `load-test-report` 가 읽는 부분이라 키 이름을 바꾸지 않습니다. `verdict` 는 `ok`, `warn`, `fail`, `unread` 넷 중 하나입니다.
+회차 폴더 `LoadGenTestServer/Docs/perf/runs/<YYYY-MM-DD-HHMM>/pglog.md` 에 씁니다. 머리의 YAML 은 [report/report.md](../../../report/report.md) 가 읽는 부분이라 키 이름을 바꾸지 않습니다. `verdict` 는 `ok`, `warn`, `fail`, `unread` 넷 중 하나입니다.
 
 ```markdown
 ---
@@ -84,7 +84,7 @@ Error·Fatal·Warning 표. 없으면 "없음".
 
 ## 6. world.summary 구간 값
 
-틱, 단계, 자원, 동기화, 길찾기, 스레드풀. Grafana 스킬이 못 읽는 값이 여기 있습니다. 길이 20분 이상이면 5분 단위 추세 한 줄(질의 12). 유저 0 의 바닥 틱과 작업 집합(질의 11).
+틱, 단계, 자원, 동기화, 길찾기, 스레드풀. Grafana 분석이 못 읽는 값이 여기 있습니다. 길이 20분 이상이면 5분 단위 추세 한 줄(질의 12). 유저 0 의 바닥 틱과 작업 집합(질의 11).
 
 ## 7. 스레드풀 대기의 종류
 

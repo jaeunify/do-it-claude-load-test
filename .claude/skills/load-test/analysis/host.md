@@ -1,13 +1,8 @@
----
-name: load-analysis-host
-description: 게임 서버 장비에 ssh 로 붙어 회차 내내 vmstat(1초), pidstat(스레드별 10초), /proc/interrupts 와 /proc/softirqs(10초), perf stat(스레드별 sched_yield, futex, 문맥 교환)을 기록하고, PC 로 가져와 host-analyze.js 로 분석해 회차 폴더에 host/report.json, report.md 를 남긴다. "장비 측정 붙여줘", "문맥 교환 왜 많아", "인터럽트 어디서 나와", "로직 스레드가 CPU 기다리는지 봐줘", "CPU 다 쓰는지 봐줘" 같은 요청에 쓴다. 회차를 거는 것은 load-hub-start, 보고서에 합치는 것은 load-test-report, 메서드 단위 프로파일은 load-analysis-profile 의 몫이다.
----
-
 # 장비 측정 (vmstat, pidstat, perf stat, 인터럽트)
 
-> **사용자에게 물을 때는 질문 카드(`AskUserQuestion`)로 묻습니다.** 글로 번호 붙인 질문을 늘어놓지 않습니다. 카드 한 번에 4개까지, 질문마다 첫 선택지는 권하는 답("(권장)"과 근거), 직접 입력은 카드가 붙이는 "기타" 빈칸으로 받고, 질문은 그것만 읽어도 알게 씁니다. 자세한 규칙은 `load-test-start` 의 "사용자에게 묻는 법 (카드)"입니다(사용자 결정 2026-12-08).
+**맡는 일**: 게임 서버 장비에 ssh 로 붙어 회차 내내 vmstat(1초), pidstat(스레드별 10초), /proc/interrupts 와 /proc/softirqs(10초), perf stat(스레드별 sched_yield, futex, 문맥 교환)을 기록하고, PC 로 가져와 host-analyze.js 로 분석해 회차 폴더에 host/report.json, report.md 를 남긴다. "장비 측정 붙여줘", "문맥 교환 왜 많아", "인터럽트 어디서 나와", "로직 스레드가 CPU 기다리는지 봐줘", "CPU 다 쓰는지 봐줘" 같은 요청에 쓴다. 회차를 거는 것은 [hub/hub.md](../hub/hub.md), 보고서에 합치는 것은 [report/report.md](../report/report.md), 메서드 단위 프로파일은 [analysis/profile.md](profile.md) 의 몫이다.
 
-> **최우선 목표: 로직 스레드의 틱은 언제나 50ms 안입니다** (CLAUDE.md, 2026-10-07). 이 스킬의 모든 판정과 제안은 이 목표 다음입니다. 50ms 를 넘은 틱이 하나라도 있으면 그 회차는 목표 미달이고, 전송 지연은 우선순위가 낮습니다.
+> **최우선 목표: 로직 스레드의 틱은 언제나 50ms 안입니다** (CLAUDE.md, 2026-10-07). 이 문서의 모든 판정과 제안은 이 목표 다음입니다. 50ms 를 넘은 틱이 하나라도 있으면 그 회차는 목표 미달이고, 전송 지연은 우선순위가 낮습니다.
 
 게임 장비 한 대의 CPU 가 어디에 쓰이고, 스레드가 무엇을 기다리고, 문맥 교환과 인터럽트가 어디서 나오는지를 운영체제 쪽에서 잽니다. dotnet-trace 가 "어느 메서드" 를 본다면 이것은 "어느 스레드가 CPU 를 얼마나 쓰고 얼마나 기다리나" 를 봅니다. 런타임을 세우지 않아 부담이 작으므로 회차마다 붙입니다(사용자 결정 2026-10-07). 수집, 가져오기, 분석은 `host-remote.sh` 하나가 하고 분석기는 `host-analyze.js` 입니다.
 
@@ -24,7 +19,7 @@ description: 게임 서버 장비에 ssh 로 붙어 회차 내내 vmstat(1초), 
 
 ### 1. 회차와 같이 기록하기
 
-`load-hub-start` 가 회차를 건 직후에 부릅니다.
+[hub/hub.md](../hub/hub.md) 가 회차를 건 직후에 부릅니다.
 
 ```bash
 bash LoadGenTestServer/Docs/perf/tools/host-remote.sh start <taskNo>

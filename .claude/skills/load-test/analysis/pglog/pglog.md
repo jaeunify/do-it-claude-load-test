@@ -1,15 +1,10 @@
----
-name: load-analysis-pglog
-description: 부하 회차 하나의 구간을 받아 로그 DB(PostgreSQL std_log 의 server_log, loadgen_log)를 읽어 서버 오류, LoadGen 오류의 소음과 실제 실패 분류, 실패율, world.summary 의 틱·단계·동기화·GC 구간 값을 뽑고 회차 폴더에 pglog.md 를 남긴다. "로그 분석해줘", "서버 에러 있었어", "실패한 유저 몇 명이야", "28번 회차 로그 봐줘", "world.summary 값 뽑아줘" 같은 요청에 쓴다. Prometheus 지표는 load-analysis-grafana 의, 느린 쿼리는 load-analysis-mysql 의 몫이고 합치는 것은 load-test-report 의 몫이다.
----
-
 # PostgreSQL 로그 분석
 
-> **사용자에게 물을 때는 질문 카드(`AskUserQuestion`)로 묻습니다.** 글로 번호 붙인 질문을 늘어놓지 않습니다. 카드 한 번에 4개까지, 질문마다 첫 선택지는 권하는 답("(권장)"과 근거), 직접 입력은 카드가 붙이는 "기타" 빈칸으로 받고, 질문은 그것만 읽어도 알게 씁니다. 자세한 규칙은 `load-test-start` 의 "사용자에게 묻는 법 (카드)"입니다(사용자 결정 2026-12-08).
+**맡는 일**: 부하 회차 하나의 구간을 받아 로그 DB(PostgreSQL std_log 의 server_log, loadgen_log)를 읽어 서버 오류, LoadGen 오류의 소음과 실제 실패 분류, 실패율, world.summary 의 틱·단계·동기화·GC 구간 값을 뽑고 회차 폴더에 pglog.md 를 남긴다. "로그 분석해줘", "서버 에러 있었어", "실패한 유저 몇 명이야", "28번 회차 로그 봐줘", "world.summary 값 뽑아줘" 같은 요청에 쓴다. Prometheus 지표는 [analysis/grafana/grafana.md](../grafana/grafana.md) 의, 느린 쿼리는 [analysis/mysql/mysql.md](../mysql/mysql.md) 의 몫이고 합치는 것은 [report/report.md](../../report/report.md) 의 몫이다.
 
-> **최우선 목표: 로직 스레드의 틱은 언제나 50ms 안입니다** (CLAUDE.md, 2026-10-07). 이 스킬의 모든 판정과 제안은 이 목표 다음입니다. 50ms 를 넘은 틱이 하나라도 있으면 그 회차는 목표 미달이고, 전송 지연은 우선순위가 낮습니다.
+> **최우선 목표: 로직 스레드의 틱은 언제나 50ms 안입니다** (CLAUDE.md, 2026-10-07). 이 문서의 모든 판정과 제안은 이 목표 다음입니다. 50ms 를 넘은 틱이 하나라도 있으면 그 회차는 목표 미달이고, 전송 지연은 우선순위가 낮습니다.
 
-부하 환경 로그 DB `std_log` 를 `load_postgres` MCP(`execute_sql`, unrestricted)로 읽어 회차 하나를 판정합니다. 서버 로그는 `server_log`, LoadGen 로그는 `loadgen_log` 입니다. 이 스킬의 값은 질의가 아니라 **오류를 소음과 실제 실패로 가르는 규칙**에 있습니다. 규칙은 `references/rules.md`, 질의는 `references/queries.md` 에 있습니다.
+부하 환경 로그 DB `std_log` 를 `load_postgres` MCP(`execute_sql`, unrestricted)로 읽어 회차 하나를 판정합니다. 서버 로그는 `server_log`, LoadGen 로그는 `loadgen_log` 입니다. 이 문서의 값은 질의가 아니라 **오류를 소음과 실제 실패로 가르는 규칙**에 있습니다. 규칙은 `references/rules.md`, 질의는 `references/queries.md` 에 있습니다.
 
 > 설계: `LoadGenTestServer/Docs/design/2026-09-22-load-run-analysis-skill.md` 4.2에서 4.5, `2026-09-23-post-test-analysis-skill-set.md` 2.1, 2.2
 > 스키마: `LoadGenDocker/postgres/init/01-schema.sql`
@@ -23,7 +18,7 @@ description: 부하 회차 하나의 구간을 받아 로그 DB(PostgreSQL std_l
 
 ## 입력
 
-`run.md` 가 있으면 그 머리의 `window_utc`, `task_no`, `user_count_total` 을 씁니다. 없으면 구간을 KST 로 받아 UTC 로 바꾸고 회차 폴더와 `run.md` 를 `load-hub-start` 의 `references/run-template.md` 틀로 먼저 만듭니다.
+`run.md` 가 있으면 그 머리의 `window_utc`, `task_no`, `user_count_total` 을 씁니다. 없으면 구간을 KST 로 받아 UTC 로 바꾸고 회차 폴더와 `run.md` 를 [hub/hub.md](../../hub/hub.md) 의 `references/run-template.md` 틀로 먼저 만듭니다.
 
 > `LoadGenTestServer/Docs/perf/runs/<YYYY-MM-DD-HHMM>/run.md`
 
@@ -34,7 +29,7 @@ description: 부하 회차 하나의 구간을 받아 로그 DB(PostgreSQL std_l
 3. **서버 로그의 Error, Fatal, Warning 을 봅니다** (질의 2). 있으면 그것이 주인공입니다. 없으면 "서버는 정상" 이 판정의 축입니다. `evt` 가 비어 있는 줄은 SuperSocket 프레임워크 로그이니 뺍니다.
 4. **LoadGen Error 를 이벤트·태스크·사유별로 세고 분류합니다** (질의 3, 4). 건수, 서로 다른 유저 수, 첫 발생 시각, 그 뒤 구간 안에서 시나리오를 끝낸 유저 수를 한 표에 놓고 `rules.md` 의 규칙 넷을 차례로 적용합니다.
 5. **실패율을 냅니다** (질의 5). 들어온 유저(`game.character_select` 를 한 서로 다른 유저), 완주(`EndScenario`), 실패(`Failed`)입니다. 실패는 마지막 태스크별로 나눕니다.
-6. **안정 구간을 정하고 `world.summary` 를 구간 값으로 만듭니다** (질의 11, 6, 7). 먼저 질의 11 로 유저가 목표의 90% 를 넘은 첫 줄과 마지막 줄, 유저 0 의 바닥 틱과 작업 집합을 한 방에 내고 `run.md` 의 `steady_utc` 를 채웁니다. 그 구간으로 질의 6, 7 을 돌립니다. 평균값은 줄 평균, 최대값은 줄 최대, 개수는 줄 합입니다. 단계는 **아홉 개 전부**를 순서대로 표에 넣습니다. 큰 것만 고르지 않습니다. 이 값이 Grafana 스킬이 못 읽는 틱 최대, 예산 초과, 동기화 패킷·객체, 병렬 도수, 스레드풀 대기의 정본입니다. **길이가 20분 이상이면 질의 12 로 5분 단위 추세를 내고** 결과 파일 6장에 한 줄로 적습니다. 틱이 한 방향으로 오르거나 작업 집합이 오르는데 GC 힙이 평평하지 않으면 "추세 의심" 입니다.
+6. **안정 구간을 정하고 `world.summary` 를 구간 값으로 만듭니다** (질의 11, 6, 7). 먼저 질의 11 로 유저가 목표의 90% 를 넘은 첫 줄과 마지막 줄, 유저 0 의 바닥 틱과 작업 집합을 한 방에 내고 `run.md` 의 `steady_utc` 를 채웁니다. 그 구간으로 질의 6, 7 을 돌립니다. 평균값은 줄 평균, 최대값은 줄 최대, 개수는 줄 합입니다. 단계는 **아홉 개 전부**를 순서대로 표에 넣습니다. 큰 것만 고르지 않습니다. 이 값이 Grafana 분석이 못 읽는 틱 최대, 예산 초과, 동기화 패킷·객체, 병렬 도수, 스레드풀 대기의 정본입니다. **길이가 20분 이상이면 질의 12 로 5분 단위 추세를 내고** 결과 파일 6장에 한 줄로 적습니다. 틱이 한 방향으로 오르거나 작업 집합이 오르는데 GC 힙이 평평하지 않으면 "추세 의심" 입니다.
 7. **스레드풀 대기의 종류와 크기를 봅니다** (질의 7.1, 7.2). 7.1 은 정점 틱 몇 개, 7.2 는 구간 전체의 종류별 비율과 5ms 를 넘긴 구간 수입니다. 2026-09-23 저녁 빌드부터 `threadPoolPeak` 에 정점 틱에 몰린 것(패킷, 전송, 접속)과 `threadPoolWaitMaxMs` 에 실제 대기 시간이 있습니다. 대기 시간이 틱 예산의 10%(5ms) 안이면 개수가 튀어도 걸림으로 세지 않습니다. 옛 빌드 줄에는 이 칸이 없으니 "종류 못 읽음" 으로 적습니다.
 7.1 **50ms 를 넘은 처리의 원인을 가릅니다** (질의 15, 2026-10-15). 회차 전체 구간의 `tick.slow` 를 분류 규칙(CPU 대기, GC 섞임, GC, CPU 사용, 못 잼)대로 세고, 넘은 처리마다 가장 길었던 단계를 셉니다. 같은 질의로 회차 전체의 50ms 초과 수, 틱 수, 틱 최대를 내고 `tick.slow` 줄 수와 맞는지 봅니다. 줄이 모자라면 프로세스당 5,000줄 상한이니 그렇게 적습니다. 결과는 `pglog.md` 의 6.1 절과 머리의 `slow_*`, `*_window` 키입니다. 걸린 것의 다음 자리는 원인으로 정합니다. CPU 대기가 많으면 장비 측정, GC 가 많으면 할당 추적과 덤프, CPU 사용이 많으면 그 단계의 입력과 CPU 프로파일입니다.
 8. **실패가 있으면 시각을 나란히 봅니다** (질의 8, 9, 13). 분 단위 실패 수와 `world.summary` 의 스레드풀 대기·틱 최대가 튄 줄을 같이 놓습니다. 실패 유저 한 명의 흐름을 마지막 태스크 종류마다 하나씩 구간 안에서 시간순으로 뽑습니다. 이동(`MoveNear`, `MoveFar`)이나 접근(`ApproachNpc`) 실패가 있으면 질의 13 으로 실패 유저의 입장 위치를 전체 유저와 견줍니다. 겹치는 사실만 적고 원인 확정은 하지 않습니다.

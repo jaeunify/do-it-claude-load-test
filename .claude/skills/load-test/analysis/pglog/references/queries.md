@@ -14,7 +14,7 @@
 select to_char(ts at time zone 'Asia/Seoul','YYYY-MM-DD HH24:MI:SS') kst, data->>'buildVersion' build, data->>'builtAt' built_at, data->>'mode' mode
 from server_log where app='Host' and evt='app.start' and ts < :TO order by ts desc limit 2;
 
--- 구간 안에서 서버가 다시 떴나 (있으면 프로세스가 죽었던 것입니다. 덤프 스킬로)
+-- 구간 안에서 서버가 다시 떴나 (있으면 프로세스가 죽었던 것입니다. 덤프 분석으로)
 select count(*) restarts from server_log where app='Host' and evt='app.start' and ts between :FROM and :TO;
 
 -- LoadGen 빌드와 최종 적용 조건 (source = 'args' 가 허브가 덧씌운 뒤의 값)
@@ -181,7 +181,7 @@ select app, count(*) n, min(ts) first_ts, max(ts) last_ts from server_log where 
 select host, count(*) n from loadgen_log where ts between :FROM and :TO group by 1;
 ```
 
-서버 줄이 없으면 게임 서버가 안 떠 있었거나 Vector 가 멈춘 것이고, LoadGen 줄이 없으면 에이전트가 LoadGen 을 못 띄운 것입니다. 허브의 에이전트별 출력(`load-hub-start` 의 `show`)을 봅니다.
+서버 줄이 없으면 게임 서버가 안 떠 있었거나 Vector 가 멈춘 것이고, LoadGen 줄이 없으면 에이전트가 LoadGen 을 못 띄운 것입니다. 허브의 에이전트별 출력([hub/hub.md](../../../hub/hub.md) 의 `show`)을 봅니다.
 
 ## 11. 안정 구간, 바닥 틱, 유저 0 의 작업 집합 (한 방에)
 
@@ -303,7 +303,7 @@ from w;
 
 읽는 법입니다.
 
-- `cpu_wait` 가 많으면 로직 스레드가 CPU 를 다른 스레드에 빼앗긴 것입니다. 장비 측정(`load-analysis-host`)의 로직 스레드 %wait, 양보, 문맥 교환을 봅니다.
+- `cpu_wait` 가 많으면 로직 스레드가 CPU 를 다른 스레드에 빼앗긴 것입니다. 장비 측정([analysis/host.md](../../host.md))의 로직 스레드 %wait, 양보, 문맥 교환을 봅니다.
 - `gc` 나 `gc_mixed` 가 많으면 할당 추적(gc-verbose)과 메모리 덤프를 봅니다.
 - `cpu_work` 가 많으면 가장 길었던 단계의 일 자체가 큰 것입니다. 그 단계의 입력(동기화 객체 수, 객체 수)과 CPU 프로파일을 봅니다.
 - `tick.slow` 는 프로세스당 5,000줄에서 멈추고 줄 번호(`occurrences`)는 프로세스가 끝날 때까지 쌓입니다. 같은 프로세스로 회차를 이어 돌리면 뒤 회차의 줄이 빠질 수 있습니다.

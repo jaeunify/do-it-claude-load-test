@@ -24,7 +24,7 @@ return { status: strip(status), counters: strip(counters), hist: strip(hist), to
 
 **한 번에 보내면 30초 실행 제한에 걸릴 수 있습니다** (2026-09-28 #32 에서 걸림). 그러면 둘로 나눕니다. 첫 호출은 `status`, `counters`, `hist`, `io`, `locks`, 둘째 호출은 `top`, `win`, `slow` 입니다.
 
-읽는 법입니다. `status` 와 `counters` 가 2장(상태), `hist` 가 이력 범위, `top` 이 3장(문장 유형별, 증분), `win` 과 `slow` 가 4장(구간 안 문장), `io` 와 `locks` 와 `counters` 의 잠금 넷이 5장(디스크와 잠금)입니다. `counters` 의 `Innodb_os_log_fsyncs`, `Innodb_row_lock_waits`, `Innodb_row_lock_time` 은 누적이라 결과 파일에 그대로 적어 두고, 다음 회차가 뺄 수 있게 합니다. 시작 스킬이 `capture_start` 때 같은 셋을 `run.md` 에 적으면 회차 증분은 여기서 바로 나옵니다.
+읽는 법입니다. `status` 와 `counters` 가 2장(상태), `hist` 가 이력 범위, `top` 이 3장(문장 유형별, 증분), `win` 과 `slow` 가 4장(구간 안 문장), `io` 와 `locks` 와 `counters` 의 잠금 넷이 5장(디스크와 잠금)입니다. `counters` 의 `Innodb_os_log_fsyncs`, `Innodb_row_lock_waits`, `Innodb_row_lock_time` 은 누적이라 결과 파일에 그대로 적어 두고, 다음 회차가 뺄 수 있게 합니다. 회차를 건 쪽([hub/hub.md](../../../hub/hub.md))이 `capture_start` 때 같은 셋을 `run.md` 에 적으면 회차 증분은 여기서 바로 나옵니다.
 
 **타이머 단위 함정은 프로시저 안에서 끝납니다.** 이 묶음의 `avg_ms`, `total_ms`, `p95_ms` 는 이미 ms 입니다. 직접 SELECT 를 더할 때만 1e9 로 나눕니다.
 
@@ -82,7 +82,7 @@ SELECT VARIABLE_VALUE redo_fsyncs FROM performance_schema.global_status WHERE VA
 
 행 잠금 누계도 누적입니다. 회차 전후 두 번 읽어 차이를 보거나, 첫 읽기 값을 `mysql.md` 에 적어 다음 회차가 뺄 수 있게 합니다.
 
-## 5. 회차 경계에서 부르는 것 (load-hub-start 의 몫)
+## 5. 회차 경계에서 부르는 것 ([hub/hub.md](../../../hub/hub.md) 의 몫)
 
 ```sql
 CALL loadgen_tools.snapshot_digest('run-<task_no>');   -- 회차 시작 직전

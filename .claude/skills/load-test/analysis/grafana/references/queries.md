@@ -98,7 +98,7 @@ or label_replace(avg_over_time(game_users[W]), "m", "users_avg_steady", "", "")
 sum(rate(game_stage_duration_milliseconds_sum[5m])) / clamp_min(sum(rate(game_stage_duration_milliseconds_count{stage="2_think"}[5m])), 0.001)
 ```
 
-`startTime` 은 안정 구간 시작 + 5분, `endTime` 은 안정 구간 끝, `stepSeconds` 300 입니다. 값이 한 방향으로 오르면 로그 스킬의 질의 12 와 나란히 놓고 "추세 의심" 으로 적습니다.
+`startTime` 은 안정 구간 시작 + 5분, `endTime` 은 안정 구간 끝, `stepSeconds` 300 입니다. 값이 한 방향으로 오르면 로그 문서의 질의 12 와 나란히 놓고 "추세 의심" 으로 적습니다.
 
 ### MCP 가 안 붙을 때
 
@@ -144,7 +144,7 @@ sum(game_users)        # startTime=구간 시작-1m, endTime=구간 끝+2m, step
 max by (job) (dotnet_process_cpu_count{job=~"GameServer|LoginServer"})   # vCPU 수
 ```
 
-병렬 도수는 Prometheus 에 없습니다. `world.summary` 의 `parallelDegree`(로그 스킬)에서 옵니다. 장비 메모리와 디스크는 장비 시트입니다.
+병렬 도수는 Prometheus 에 없습니다. `world.summary` 의 `parallelDegree`(로그 문서)에서 옵니다. 장비 메모리와 디스크는 장비 시트입니다.
 
 ## 3. CPU 와 메모리 (묶음 3, 4)
 
@@ -176,7 +176,7 @@ sum(increase(game_stage_duration_milliseconds_sum[W])) / clamp_min(sum(increase(
 sum(rate(game_stage_duration_milliseconds_sum[1m])) / clamp_min(sum(rate(game_stage_duration_milliseconds_count{stage="2_think"}[1m])), 0.001)   # stepSeconds=60
 ```
 
-단계 p95(`histogram_quantile(0.95, sum by (le, stage) (increase(game_stage_duration_milliseconds_bucket[W])))`)는 버킷이 5ms 라 5ms 아래에서 전부 4.75ms 로 나옵니다. 적지 않습니다. 틱 최대와 예산 초과 수는 `world.summary`(로그 스킬)에서 옵니다.
+단계 p95(`histogram_quantile(0.95, sum by (le, stage) (increase(game_stage_duration_milliseconds_bucket[W])))`)는 버킷이 5ms 라 5ms 아래에서 전부 4.75ms 로 나옵니다. 적지 않습니다. 틱 최대와 예산 초과 수는 `world.summary`(로그 문서)에서 옵니다.
 
 ## 5. 객체와 소켓 (묶음 7, 8)
 
@@ -201,7 +201,7 @@ sum(increase(db_worker_rejected_total[W])) or vector(0)                         
 sum(increase(db_command_errors_total[W])) or vector(0)                                                        # 명령 실패
 ```
 
-느린 문장(묶음 11)은 MySQL 스킬의 몫입니다.
+느린 문장(묶음 11)은 MySQL 문서의 몫입니다.
 
 ## 7. 로그인 서버 HTTP (묶음 12)
 
@@ -218,7 +218,7 @@ histogram_quantile(0.95, sum by (le, task_name) (increase(task_elapsed_milliseco
 sum by (label) (increase(http_status_total{job="LoadGen"}[W]))                       # LoadGen 이 받은 HTTP 상태
 ```
 
-실패율은 `fail` 의 합을 `SignIn` 성공 수(회차에 들어온 유저 수)로 나눕니다. `fail` 과 `timerover` 는 같은 실패를 두 번 세는 것이니 더하지 않습니다. 이 값은 건수 비율이라 순환 시나리오에서는 한 유저가 여러 번 세여 부풉니다. 실패 유저 수와 20% 판정의 정본은 로그 스킬의 실패 유저 비율(`scenario.end`)입니다(2026-10-15 사용자 결정).
+실패율은 `fail` 의 합을 `SignIn` 성공 수(회차에 들어온 유저 수)로 나눕니다. `fail` 과 `timerover` 는 같은 실패를 두 번 세는 것이니 더하지 않습니다. 이 값은 건수 비율이라 순환 시나리오에서는 한 유저가 여러 번 세여 부풉니다. 실패 유저 수와 20% 판정의 정본은 로그 문서의 실패 유저 비율(`scenario.end`)입니다(2026-10-15 사용자 결정).
 
 ## 8.1 LoadGen 응답 시간 (항상 냅니다)
 
@@ -287,7 +287,7 @@ MCP 가 안 붙으면 같은 본문을 `http://34.64.249.68:5010/mcp` 에 JSON-R
 
 ## 12. 서버 안의 줄 넷 (2026-09-29 빌드부터)
 
-로직 스레드, 전송 스레드, DB 워커, 스레드풀 앞에 선 수와 전송 큐의 대기 시간입니다. 대시보드는 GameServer 의 「큐 — 서버 안에서 줄을 서는 곳 넷」 절입니다. 전송 큐 대기는 `world.summary` 의 `sendWorker` 와 같은 값이라 로그 스킬(질의 7.2)이 정본이고 여기는 대조입니다.
+로직 스레드, 전송 스레드, DB 워커, 스레드풀 앞에 선 수와 전송 큐의 대기 시간입니다. 대시보드는 GameServer 의 「큐 — 서버 안에서 줄을 서는 곳 넷」 절입니다. 전송 큐 대기는 `world.summary` 의 `sendWorker` 와 같은 값이라 로그 문서(질의 7.2)이 정본이고 여기는 대조입니다.
 
 ```promql
 label_replace(max_over_time(game_logic_queue[W]), "m", "logic_queue_max", "", "")
@@ -310,4 +310,4 @@ sum(rate(scenario_result_total{job="LoadGen", label="fail"}[1m]))
 sum(rate(dotnet_process_cpu_time_seconds_total{job="GameServer"}[1m]))
 ```
 
-실패가 몰린 시각과 서버 지표가 튄 시각이 겹치는지 봅니다. 겹치면 "같은 시각" 이라고만 적고 원인은 로그 스킬로 넘깁니다.
+실패가 몰린 시각과 서버 지표가 튄 시각이 겹치는지 봅니다. 겹치면 "같은 시각" 이라고만 적고 원인은 로그 문서로 넘깁니다.

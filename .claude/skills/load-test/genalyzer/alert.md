@@ -1,11 +1,6 @@
----
-name: load-genalyzer-alert-start-test
-description: 방금 시작한 부하 테스트를 LoadGenalyzer 에 알립니다. 프로젝트가 없으면 프로젝트부터 만들고, 테스트를 회차로 먼저 등록하면서 테스트 의도를 유추해 적은 뒤, announce 로 모든 화면에 시작을 알리고 사용자에게 말합니다. 끝나거나 중간에 멈춘 테스트의 종료 알림과 회차 종료 시각 고치기, 공지 띄우기도 이 스킬이 합니다. "테스트 시작 알려 줘", "LoadGenalyzer 에 시작 알림", "방금 건 테스트 등록해 줘", "이거 중간에 멈췄어", "공지 띄워 줘" 같은 요청과 load-hub-start 가 회차를 건 직후, 끝난 직후, 중단한 직후에 씁니다. 끝난 테스트를 나중에 회차로 남기는 것은 load-genalyzer-create-test, 결과를 적는 것은 load-genalyzer-record-test 의 몫입니다.
----
-
 # 테스트 시작 알리기 (종료, 공지 포함)
 
-> **사용자에게 물을 때는 질문 카드(`AskUserQuestion`)로 묻습니다.** 글로 번호 붙인 질문을 늘어놓지 않습니다. 카드 한 번에 4개까지, 질문마다 첫 선택지는 권하는 답("(권장)"과 근거), 직접 입력은 카드가 붙이는 "기타" 빈칸으로 받고, 질문은 그것만 읽어도 알게 씁니다. 자세한 규칙은 `load-test-start` 의 "사용자에게 묻는 법 (카드)"입니다(사용자 결정 2026-12-08).
+**맡는 일**: 방금 시작한 부하 테스트를 LoadGenalyzer 에 알립니다. 프로젝트가 없으면 프로젝트부터 만들고, 테스트를 회차로 먼저 등록하면서 테스트 의도를 유추해 적은 뒤, announce 로 모든 화면에 시작을 알리고 사용자에게 말합니다. 끝나거나 중간에 멈춘 테스트의 종료 알림과 회차 종료 시각 고치기, 공지 띄우기도 이 문서가 합니다. "테스트 시작 알려 줘", "LoadGenalyzer 에 시작 알림", "방금 건 테스트 등록해 줘", "이거 중간에 멈췄어", "공지 띄워 줘" 같은 요청과 [hub/hub.md](../hub/hub.md) 가 회차를 건 직후, 끝난 직후, 중단한 직후에 씁니다. 끝난 테스트를 나중에 회차로 남기는 것은 [genalyzer/create-test.md](create-test.md), 결과를 적는 것은 [genalyzer/record.md](record.md) 의 몫입니다.
 
 > 아래의 도구 이름은 LoadGenalyzer MCP 의 것입니다. 이 PC 에서는 `load_loadgenalyzer` 서버(또는 MCP Hub 의 `load/loadgenalyzer`)의 같은 이름 도구를 씁니다. 허브 값은 LoadGenHub MCP(`load_hub`, MCP Hub 의 `load/loadgenhub`)로 읽습니다.
 >
@@ -25,8 +20,8 @@ description: 방금 시작한 부하 테스트를 LoadGenalyzer 에 알립니다
 
 ## 1. 테스트 값을 모읍니다
 
-- 허브 번호(`taskNo`)를 받습니다. load-hub-start 가 부른 경우 그 번호를 그대로 씁니다. 사용자가 번호를 주지 않았으면 `get_last_task_no("Running")` 으로 찾습니다. 도는 테스트가 없으면 멈추고 알립니다.
-- `get_task_detail(taskNo)` 로 `taskName`, `arguments`, `startedAt`, 길이(load-hub-start 가 넘긴 `duration_seconds`), `results` 의 에이전트를 읽습니다.
+- 허브 번호(`taskNo`)를 받습니다. [hub/hub.md](../hub/hub.md) 가 부른 경우 그 번호를 그대로 씁니다. 사용자가 번호를 주지 않았으면 `get_last_task_no("Running")` 으로 찾습니다. 도는 테스트가 없으면 멈추고 알립니다.
+- `get_task_detail(taskNo)` 로 `taskName`, `arguments`, `startedAt`, 길이([hub/hub.md](../hub/hub.md) 가 넘긴 `duration_seconds`), `results` 의 에이전트를 읽습니다.
 - `startedAt` 이 아직 비었으면(허브가 5초 뒤 시작) 10초쯤 뒤 한 번 더 읽습니다. 그래도 비면 등록 시각에 5초를 더해 씁니다.
 - 예정 종료 시각 = `startedAt` + 길이(초). 허브 시각은 UTC 로 오니 `+00:00` 을 붙입니다.
 
@@ -36,7 +31,7 @@ description: 방금 시작한 부하 테스트를 LoadGenalyzer 에 알립니다
 
 - 이 테스트의 프로젝트를 고릅니다. `hubUrl` 이 이 허브(`http://34.64.217.135:8080`)인 프로젝트, 이름이나 최근 회차가 이 게임인 프로젝트가 단서입니다. 이 저장소의 이전 회차(`LoadGenTestServer/Docs/perf/runs/*/run.md` 의 `loadgenalyzer:` 주소)가 어느 프로젝트에 들어갔는지도 봅니다.
 - 하나로 정해지면 그 프로젝트를 씁니다. 후보가 여럿이면 목록을 보이고 묻습니다.
-- **맞는 프로젝트가 없으면 회차를 등록하지 않고 `load-genalyzer-create-project` 스킬을 먼저 따릅니다.** 그 스킬은 만들기 전에 사용자 동의를 받습니다. 프로젝트가 생긴 뒤 3단계로 돌아옵니다. 기다리는 동안 테스트는 계속 돕니다. 테스트를 걸어 달라는 요청은 회차 등록과 알림의 동의일 뿐 프로젝트를 만드는 동의가 아닙니다. 프로젝트의 키, 이름, 지표와 장비(복사할 원본이 없으면 그 스킬의 2-1), 지표를 누가 뜰지를 따로 보여 묻습니다.
+- **맞는 프로젝트가 없으면 회차를 등록하지 않고 [genalyzer/create-project.md](create-project.md) 를 먼저 따릅니다.** 그 문서는 만들기 전에 사용자 동의를 받습니다. 프로젝트가 생긴 뒤 3단계로 돌아옵니다. 기다리는 동안 테스트는 계속 돕니다. 테스트를 걸어 달라는 요청은 회차 등록과 알림의 동의일 뿐 프로젝트를 만드는 동의가 아닙니다. 프로젝트의 키, 이름, 지표와 장비(복사할 원본이 없으면 그 문서의 2-1), 지표를 누가 뜰지를 따로 보여 묻습니다.
 
 ## 3. 테스트 의도를 유추합니다
 
@@ -57,7 +52,7 @@ description: 방금 시작한 부하 테스트를 LoadGenalyzer 에 알립니다
 
 `list_runs` 로 같은 허브 번호나 겹치는 구간의 회차가 이미 있는지 봅니다. 있으면 새로 만들지 않고, 의도가 비어 있을 때만 `save_run(run_id=...)` 로 의도를 채웁니다.
 
-없으면 `save_run` 을 `run_id` 없이 부릅니다. 테스트를 건 요청이 등록과 알림까지의 동의이므로(load-hub-start 처럼 보낼 내용을 보이고 바로 진행) 확인을 기다리지 않습니다. 부르기 전에 보낼 내용(프로젝트, 이름, 구간, 허브 번호, 시나리오, 의도)을 한 번 보입니다.
+없으면 `save_run` 을 `run_id` 없이 부릅니다. 테스트를 건 요청이 등록과 알림까지의 동의이므로([hub/hub.md](../hub/hub.md) 처럼 보낼 내용을 보이고 바로 진행) 확인을 기다리지 않습니다. 부르기 전에 보낼 내용(프로젝트, 이름, 구간, 허브 번호, 시나리오, 의도)을 한 번 보입니다.
 
 - `project`: 2단계의 프로젝트
 - `name`: 허브 `taskName`. 번호와 `runTags` 에 든 조건은 붙이지 않습니다.
@@ -65,7 +60,7 @@ description: 방금 시작한 부하 테스트를 LoadGenalyzer 에 알립니다
 - `hub_task_no`: 허브 번호(꼭). 에이전트마다 따로 건 테스트 여럿이면 `hub_task_nos`
 - `scenario`: `scenario_path` 의 파일 이름
 - `intent`: 3단계 의도
-- 이어서 `save_run(run_id=summary.id, conditions=...)` 로 조건을 적습니다. 값은 `arguments` 를 **그대로** 옮기고, 에이전트마다 다른 키만 `host` 를 붙입니다(`load-genalyzer-create-test` 5단계와 같음).
+- 이어서 `save_run(run_id=summary.id, conditions=...)` 로 조건을 적습니다. 값은 `arguments` 를 **그대로** 옮기고, 에이전트마다 다른 키만 `host` 를 붙입니다([genalyzer/create-test.md](create-test.md) 5단계와 같음).
 
 `summary.seriesPoints` 는 이때 0 이거나 적어도 괜찮습니다. 끝나기 전이라 그렇습니다. 뷰어가 거절하면(같은 허브 번호가 이미 기록됨 등) 메시지를 보이고 멈춥니다.
 
@@ -82,11 +77,11 @@ description: 방금 시작한 부하 테스트를 LoadGenalyzer 에 알립니다
 - 구간(KST, 종료는 예정)
 - **유추한 의도** 그대로. "의도는 이렇게 유추해 적었습니다. 다르면 알려 주세요." 를 붙입니다.
 - 화면에 시작을 알렸다는 것
-- 프로젝트를 새로 만들었으면 그 사실과 사람이 채울 연결(`load-genalyzer-create-project` 5단계)
+- 프로젝트를 새로 만들었으면 그 사실과 사람이 채울 연결([genalyzer/create-project.md](create-project.md) 5단계)
 
 ## 6. 끝났을 때, 중간에 멈췄을 때
 
-load-hub-start 8단계(끝남)나 중단 절차에서, 또는 사용자가 "이거 중간에 멈췄어" 라고 하면 이어서 합니다. 사용자의 그 말이 종료 기록의 동의입니다.
+[hub/hub.md](../hub/hub.md) 8단계(끝남)나 중단 절차에서, 또는 사용자가 "이거 중간에 멈췄어" 라고 하면 이어서 합니다. 사용자의 그 말이 종료 기록의 동의입니다.
 
 1. 종료 시각을 정합니다. 허브 `get_task_detail` 의 `completedAt` 이 정본입니다. 허브가 아직 `Running` 인데 사용자가 멈췄다고 하면(봇이 죽음 등) 사용자가 말한 시각이나 지금을 쓰고, 그 시각을 사용자에게 보입니다.
 2. `announce(project, kind="end", at=종료 시각, message=까닭, run_id)` 로 알립니다. 예정대로 끝났으면 `message` 는 비우고, 중간에 멈췄으면 "중간에 멈춤: 로그인 DB 연결 거절" 처럼 까닭 한 줄을 씁니다. 허브 상태가 `Canceled`, `Failed`, `PartiallyFailed` 면 그 상태를 까닭에 넣습니다.
@@ -102,6 +97,6 @@ load-hub-start 8단계(끝남)나 중단 절차에서, 또는 사용자가 "이�
 
 ## 하지 않는 것
 
-- 판정, 결과, 보고서는 적지 않습니다. `load-genalyzer-record-test`, `load-test-report` 의 몫입니다.
+- 판정, 결과, 보고서는 적지 않습니다. [genalyzer/record.md](record.md), [report/report.md](../report/report.md) 의 몫입니다.
 - 사람이 적어 둔 의도를 덮지 않습니다.
 - 회차 삭제는 사람이 화면에서 합니다.

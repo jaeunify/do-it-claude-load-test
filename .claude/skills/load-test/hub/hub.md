@@ -1,15 +1,10 @@
----
-name: load-hub-start
-description: LoadGenHub 에 부하 테스트 회차를 걸고, 끝나기를 기다려 분석 구간을 확정하거나, 실행 중인 회차를 중단한다. 테스트를 시작하는 요청("테스트 시작해줘", "부하 걸어줘")의 입구는 load-test-start 이고 이 스킬은 그 허브 단계다. "허브에 걸어만 줘", "테스트 중단해줘", "지금 돌고 있는 테스트 있어?" 같은 허브만 다루는 요청에 직접 쓴다. 분석은 하지 않는다. 분석은 load-test-report 와 load-analysis-* 스킬의 몫이다.
----
-
 # 부하 회차 시작·중단
 
-> **사용자에게 물을 때는 질문 카드(`AskUserQuestion`)로 묻습니다.** 글로 번호 붙인 질문을 늘어놓지 않습니다. 카드 한 번에 4개까지, 질문마다 첫 선택지는 권하는 답("(권장)"과 근거), 직접 입력은 카드가 붙이는 "기타" 빈칸으로 받고, 질문은 그것만 읽어도 알게 씁니다. 자세한 규칙은 `load-test-start` 의 "사용자에게 묻는 법 (카드)"입니다(사용자 결정 2026-12-08).
+**맡는 일**: LoadGenHub 에 부하 테스트 회차를 걸고, 끝나기를 기다려 분석 구간을 확정하거나, 실행 중인 회차를 중단한다. 테스트를 시작하는 요청("테스트 시작해줘", "부하 걸어줘")의 입구는 [start.md](../start.md) 이고 이 문서는 그 허브 단계다. "허브에 걸어만 줘", "테스트 중단해줘", "지금 돌고 있는 테스트 있어?" 같은 허브만 다루는 요청에 직접 쓴다. 분석은 하지 않는다. 분석은 [report/report.md](../report/report.md) 와 [analysis/](../analysis/) 의 몫이다.
 
-> **최우선 목표: 로직 스레드의 틱은 언제나 50ms 안입니다** (CLAUDE.md, 2026-10-07). 이 스킬의 모든 판정과 제안은 이 목표 다음입니다. 50ms 를 넘은 틱이 하나라도 있으면 그 회차는 목표 미달이고, 전송 지연은 우선순위가 낮습니다.
+> **최우선 목표: 로직 스레드의 틱은 언제나 50ms 안입니다** (CLAUDE.md, 2026-10-07). 이 문서의 모든 판정과 제안은 이 목표 다음입니다. 50ms 를 넘은 틱이 하나라도 있으면 그 회차는 목표 미달이고, 전송 지연은 우선순위가 낮습니다.
 
-허브(LoadGenHub, `http://34.64.217.135:8080`)의 등록과 조회는 `load_hub` MCP 로 합니다. 2026-10-21 에 허브 REST 에 테스트 등록(`AddLoadTask`)이 생겨 MCP 의 `add_task` 로 감쌌습니다. 중지 API 는 아직 없어서 중지만 `LoadGen/Deploy/hub-task.js stop` 이 Playwright 로 화면의 중지 버튼을 누릅니다. 이 스킬은 이 도구들을 정해진 순서로 부르고 회차 파일을 남기는 절차입니다.
+허브(LoadGenHub, `http://34.64.217.135:8080`)의 등록과 조회는 `load_hub` MCP 로 합니다. 2026-10-21 에 허브 REST 에 테스트 등록(`AddLoadTask`)이 생겨 MCP 의 `add_task` 로 감쌌습니다. 중지 API 는 아직 없어서 중지만 `LoadGen/Deploy/hub-task.js stop` 이 Playwright 로 화면의 중지 버튼을 누릅니다. 이 문서는 이 도구들을 정해진 순서로 부르고 회차 파일을 남기는 절차입니다.
 
 > 설계: `LoadGenTestServer/Docs/design/2026-09-23-post-test-analysis-skill-set.md` 1.5, 2.5, 5.3
 
@@ -44,7 +39,7 @@ description: LoadGenHub 에 부하 테스트 회차를 걸고, 끝나기를 기�
 `add_task` 의 값은 이렇게 채웁니다.
 
 - `program`, `arguments`: 마지막 완료 회차의 값을 틀로 씁니다(지금은 `./scripts/LoadGen`, `--environment=load ...`). 인자 문자열에서 `--user_count=`, `--scenario_path=` 를 요청 값으로 바꾸고, 없으면 덧붙입니다. LoadGen 이 받는 이름은 `user_count`, `scenario_path`, `rampup_step`, `rampup_interval`, `duration_min`, `world_id`, `user_prefix` 입니다.
-- `agent_ids`: `load-test-start` 0단계에서 사용자가 이 대화 안에서 쓰라고 승인한 에이전트만 넣습니다. 승인이 없으면 연결된 에이전트를 이름과 IP 와 함께 보이고 묻습니다. 허브에 연결돼 있다는 것만으로 이번 테스트의 장비라고 보지 않습니다. 허브는 연결되지 않은 ID 를 말없이 빼므로 등록 뒤 `get_task_detail` 의 `results` 로 대상을 확인합니다.
+- `agent_ids`: [start.md](../start.md) 0단계에서 사용자가 이 대화 안에서 쓰라고 승인한 에이전트만 넣습니다. 승인이 없으면 연결된 에이전트를 이름과 IP 와 함께 보이고 묻습니다. 허브에 연결돼 있다는 것만으로 이번 테스트의 장비라고 보지 않습니다. 허브는 연결되지 않은 ID 를 말없이 빼므로 등록 뒤 `get_task_detail` 의 `results` 로 대상을 확인합니다.
 - `duration_seconds`: 분에 60을 곱합니다. 60~2592000 만 받습니다.
 - `scheduled_at`: 예약이면 `2026-10-21T22:00:00+09:00` 처럼 시간대를 붙입니다. 날짜도 줄 수 있습니다. 지금 걸면 비웁니다. 허브가 5초 뒤 시작합니다.
 - `agent_start_interval_seconds`: 에이전트를 시차를 두고 띄울 때만 줍니다. 기본은 동시 시작입니다.
@@ -54,26 +49,26 @@ description: LoadGenHub 에 부하 테스트 회차를 걸고, 끝나기를 기�
 ## 절차: 회차 걸기
 
 1. `get_last_task_no` 로 `Running`, `Reserved` 회차가 없는지 봅니다. 있으면 사용자에게 보이고 멈춥니다.
-2. 시나리오와 실행 명령은 이번 게임의 봇에서 확인한 값만 씁니다. 모르면 `load-test-start` 0단계부터 합니다. 요청에서 **유저 수, 길이, 시나리오** 셋을 읽습니다. 하나라도 없으면 없는 것만 모아 질문 하나를 보내고 답을 기다립니다. 질문에는 기본값을 같이 보입니다. 유저 수는 마지막 완료 회차의 `user_count` 와 연결된 에이전트 수(서버 기준이면 에이전트 수로 나눈다는 말과 함께), 길이는 마지막 완료 회차의 길이, 시나리오는 위 명령으로 뽑은 파일 목록과 태스크 순서입니다. "지난번과 같게" 는 기본값 그대로입니다. 셋이 다 있으면 위 규칙으로 `add_task` 의 값을 만들어 "보낼 내용" 으로 사용자에게 보입니다. 이름, 프로그램, 인자, 에이전트, 길이, 예약 시각입니다. 이때 확인을 기다리지 않습니다. 보낼 내용의 유저 수에 서버 기준 합을 같이 적습니다.
-3. MySQL 통계를 자릅니다. `load_mysql` MCP 로 `CALL loadgen_tools.capture_start()` 를 부르고 `run.md` 의 `mysql_capture` 를 `started` 로 적습니다. 같은 호출에서 누적 카운터 셋(`Innodb_os_log_fsyncs`, `Innodb_row_lock_waits`, `Innodb_row_lock_time`)을 읽어 `redo_fsyncs_start`, `row_lock_waits_start`, `row_lock_time_start` 에 적습니다. MySQL 스킬이 회차 증분을 여기서 뺍니다. 태스크 번호를 얻은 직후(4단계 뒤) `CALL loadgen_tools.snapshot_digest('run-<taskNo>')` 를 부릅니다. 스냅샷이 있어야 MySQL 스킬이 회차 증분을 봅니다. MCP 가 안 붙으면 건너뛰고 `mysql_capture` 를 `false` 로, 비고에 "MySQL 통계 자르지 못함" 이라고 적습니다. 같은 때(회차를 걸기 전) `LoadGenTestServer/Docs/perf/tools/host-info.sh yaml` 을 돌려 나온 다섯 줄(`host_cpu`, `host_machine_type`, `host_boot_kst`, `host_bench_ms`, `host_info_kst`)을 `run.md` 머리에 그대로 넣습니다. 게임 장비의 CPU, 재시작 시각, 고정 CPU 측정(약 3초, nice 19)이고 보고서 스킬이 비교 짝을 고를 때 씁니다(2026-10-15, #91 과 #93 을 장비 탓인지 가리지 못한 뒤). 회차가 돌기 시작한 뒤에는 부르지 않습니다. 장비에 붙지 못하면 다섯 줄이 `null` 로 나오고, 비고에 "장비 정보 못 잼" 이라고 적습니다.
-4. `add_task` 를 부르고 응답의 `taskNo` 를 얻습니다. 허브가 거절하면(`InvalidDuration`, `InvalidScheduledAt`, `NoTargetAgent` 등) 메시지를 사용자에게 보입니다. 바로 `get_task_detail` 로 상태와 `results` 의 에이전트가 보낼 내용과 같은지 봅니다. 사용자가 프로파일을 요청한 회차면 건 직후 `load-analysis-profile` 스킬의 "회차와 같이 받기" 를 따릅니다. `trace-remote.sh plan <taskNo>` 로 ssh dotnet-trace 수집을 예약하고 `run.md` 의 `profile_session` 에 `ssh:<taskNo>-1,<taskNo>-2` 라고 적습니다. 같은 회차에 `gcdump-remote.sh plan <taskNo>` 로 메모리 덤프 세 번(200, 400, 580초)도 예약하고 `gcdump_session` 에 `ssh:<taskNo>-g1,<taskNo>-g2,<taskNo>-g3` 라고 적습니다(사용자 결정 2026-10-07). 수집이 서버를 느리게 하므로 수집 없는 회차와 숫자를 견줄 회차에는 받지 않습니다. 장비 측정은 프로파일과 상관없이 회차마다 붙입니다(사용자 결정 2026-10-07). 건 직후 `load-analysis-host` 스킬대로 `host-remote.sh start <taskNo>` 를 부르고 `run.md` 의 `host_session` 에 `ssh:<taskNo>` 라고 적습니다.
-4-1. **LoadGenalyzer 에 테스트 시작을 알립니다.** 건 직후 `load-genalyzer-alert-start-test` 스킬을 이 태스크 번호로 따릅니다. 알리기 전에 테스트를 회차로 먼저 등록하고(예정 종료 시각으로), 등록할 때 이 테스트의 의도를 유추해 적은 뒤, LoadGenalyzer MCP `announce` 의 `start` 로 모든 화면에 시작을 알리고 그 의도를 사용자에게 말합니다. LoadGenalyzer 에 이 테스트의 프로젝트가 없으면 `load-genalyzer-create-project` 로 프로젝트부터 만듭니다. 회차 주소는 5단계에서 `run.md` 머리의 `report:` 아래 `loadgenalyzer:` 에 적습니다(load-test-report 가 같은 자리를 씁니다). MCP 에 닿지 못하면 테스트는 그대로 두고 비고에 "LoadGenalyzer 알림 못 함" 이라고 적습니다. 예약 회차(`scheduled_at`)는 시작 시각이 되어 세션이 깨어난 뒤 알립니다.
+2. 시나리오와 실행 명령은 이번 게임의 봇에서 확인한 값만 씁니다. 모르면 [start.md](../start.md) 0단계부터 합니다. 요청에서 **유저 수, 길이, 시나리오** 셋을 읽습니다. 하나라도 없으면 없는 것만 모아 질문 하나를 보내고 답을 기다립니다. 질문에는 기본값을 같이 보입니다. 유저 수는 마지막 완료 회차의 `user_count` 와 연결된 에이전트 수(서버 기준이면 에이전트 수로 나눈다는 말과 함께), 길이는 마지막 완료 회차의 길이, 시나리오는 위 명령으로 뽑은 파일 목록과 태스크 순서입니다. "지난번과 같게" 는 기본값 그대로입니다. 셋이 다 있으면 위 규칙으로 `add_task` 의 값을 만들어 "보낼 내용" 으로 사용자에게 보입니다. 이름, 프로그램, 인자, 에이전트, 길이, 예약 시각입니다. 이때 확인을 기다리지 않습니다. 보낼 내용의 유저 수에 서버 기준 합을 같이 적습니다.
+3. MySQL 통계를 자릅니다. `load_mysql` MCP 로 `CALL loadgen_tools.capture_start()` 를 부르고 `run.md` 의 `mysql_capture` 를 `started` 로 적습니다. 같은 호출에서 누적 카운터 셋(`Innodb_os_log_fsyncs`, `Innodb_row_lock_waits`, `Innodb_row_lock_time`)을 읽어 `redo_fsyncs_start`, `row_lock_waits_start`, `row_lock_time_start` 에 적습니다. MySQL 문서가 회차 증분을 여기서 뺍니다. 태스크 번호를 얻은 직후(4단계 뒤) `CALL loadgen_tools.snapshot_digest('run-<taskNo>')` 를 부릅니다. 스냅샷이 있어야 MySQL 문서가 회차 증분을 봅니다. MCP 가 안 붙으면 건너뛰고 `mysql_capture` 를 `false` 로, 비고에 "MySQL 통계 자르지 못함" 이라고 적습니다. 같은 때(회차를 걸기 전) `LoadGenTestServer/Docs/perf/tools/host-info.sh yaml` 을 돌려 나온 다섯 줄(`host_cpu`, `host_machine_type`, `host_boot_kst`, `host_bench_ms`, `host_info_kst`)을 `run.md` 머리에 그대로 넣습니다. 게임 장비의 CPU, 재시작 시각, 고정 CPU 측정(약 3초, nice 19)이고 보고서 문서가 비교 짝을 고를 때 씁니다(2026-10-15, #91 과 #93 을 장비 탓인지 가리지 못한 뒤). 회차가 돌기 시작한 뒤에는 부르지 않습니다. 장비에 붙지 못하면 다섯 줄이 `null` 로 나오고, 비고에 "장비 정보 못 잼" 이라고 적습니다.
+4. `add_task` 를 부르고 응답의 `taskNo` 를 얻습니다. 허브가 거절하면(`InvalidDuration`, `InvalidScheduledAt`, `NoTargetAgent` 등) 메시지를 사용자에게 보입니다. 바로 `get_task_detail` 로 상태와 `results` 의 에이전트가 보낼 내용과 같은지 봅니다. 사용자가 프로파일을 요청한 회차면 건 직후 [analysis/profile.md](../analysis/profile.md) 의 "회차와 같이 받기" 를 따릅니다. `trace-remote.sh plan <taskNo>` 로 ssh dotnet-trace 수집을 예약하고 `run.md` 의 `profile_session` 에 `ssh:<taskNo>-1,<taskNo>-2` 라고 적습니다. 같은 회차에 `gcdump-remote.sh plan <taskNo>` 로 메모리 덤프 세 번(200, 400, 580초)도 예약하고 `gcdump_session` 에 `ssh:<taskNo>-g1,<taskNo>-g2,<taskNo>-g3` 라고 적습니다(사용자 결정 2026-10-07). 수집이 서버를 느리게 하므로 수집 없는 회차와 숫자를 견줄 회차에는 받지 않습니다. 장비 측정은 프로파일과 상관없이 회차마다 붙입니다(사용자 결정 2026-10-07). 건 직후 [analysis/host.md](../analysis/host.md) 대로 `host-remote.sh start <taskNo>` 를 부르고 `run.md` 의 `host_session` 에 `ssh:<taskNo>` 라고 적습니다.
+4-1. **LoadGenalyzer 에 테스트 시작을 알립니다.** 건 직후 [genalyzer/alert.md](../genalyzer/alert.md) 를 이 태스크 번호로 따릅니다. 알리기 전에 테스트를 회차로 먼저 등록하고(예정 종료 시각으로), 등록할 때 이 테스트의 의도를 유추해 적은 뒤, LoadGenalyzer MCP `announce` 의 `start` 로 모든 화면에 시작을 알리고 그 의도를 사용자에게 말합니다. LoadGenalyzer 에 이 테스트의 프로젝트가 없으면 [genalyzer/create-project.md](../genalyzer/create-project.md) 로 프로젝트부터 만듭니다. 회차 주소는 5단계에서 `run.md` 머리의 `report:` 아래 `loadgenalyzer:` 에 적습니다([report/report.md](../report/report.md) 가 같은 자리를 씁니다). MCP 에 닿지 못하면 테스트는 그대로 두고 비고에 "LoadGenalyzer 알림 못 함" 이라고 적습니다. 예약 회차(`scheduled_at`)는 시작 시각이 되어 세션이 깨어난 뒤 알립니다.
 5. `LoadGenTestServer/Docs/perf/runs/<YYYY-MM-DD-HHMM>/run.md` 를 `references/run-template.md` 틀로 씁니다. 폴더 이름의 시각은 KST 시작 시각입니다. 아직 끝나지 않았으니 종료 시각은 비워 둡니다.
-6. 예약 회차(`scheduled_at`)면 여기서 끝냅니다. 태스크 번호를 사용자에게 알리고, 끝난 뒤 `load-test-report` 에 그 번호를 주면 된다고 말합니다.
+6. 예약 회차(`scheduled_at`)면 여기서 끝냅니다. 태스크 번호를 사용자에게 알리고, 끝난 뒤 [report/report.md](../report/report.md) 에 그 번호를 주면 된다고 말합니다.
 7. 지금 시작한 회차면 종료를 기다립니다. 상태를 되풀이해 묻지 않고, 끝날 시각에 세션이 다시 깨어나게 합니다.
    - 종료 예정 시각은 `get_task_detail` 의 `startedAt` 에 `duration_seconds` 를 더한 값입니다. 아직 `startedAt` 이 비었으면 등록 시각에 5초를 더해 셉니다.
    - Bash 를 `run_in_background` 로 `sleep <종료까지 남은 초 + 60>` 만 돌리고 이번 차례를 끝냅니다. 사용자에게 태스크 번호와 깨어날 시각(KST)을 알립니다. 60초는 허브가 에이전트를 끝내고 상태를 바꾸는 여유입니다.
    - sleep 이 끝나 세션이 깨어나면 `get_task_detail` 을 부릅니다. 상태가 아직 `Running` 이면 `sleep 60` 을 한 번 더 걸고, 세 번 넘게 그러면 사용자에게 알립니다.
    - 백그라운드 sleep 은 세션이 닫히면 같이 사라집니다. 사용자가 세션을 닫겠다고 하면 6 처럼 끝냅니다.
-8. 끝나면 `capture_stop` 을 부르고 `mysql_capture` 를 `true` 로 바꿉니다. 이 값이 `started` 로 남아 있으면 통계를 닫지 않은 것이니 다음 세션이 이어 갈 때 여기부터 합니다. `get_task_detail` 의 `startedAt`, `completedAt` 으로 `run.md` 의 구간을 채웁니다. 상태가 `Completed` 가 아니면(`Failed`, `Canceled`, `PartiallyFailed`) 상태를 그대로 적고, `results` 의 에이전트별 `errorMessage` 에 실패 사유가 있는지 봅니다. 4-1 에서 등록한 LoadGenalyzer 회차는 `load-genalyzer-alert-start-test` 6단계대로 `announce` 의 `end` 로 종료를 알리고, 실제 종료가 예정과 다르면 `save_run` 의 `ended_at` 으로 구간을 고치고, 아니면 `collect_run` 으로 지표를 다시 뜹니다.
-9. 사용자에게 태스크 번호, 구간(KST 와 UTC), 상태를 알립니다. 분석은 `load-test-report` 가 합니다. `load-test-start` 로 건 회차면 여기서 멈추지 않고 `load-test-finish` 로 넘깁니다(회차가 작거나 짧아도 같습니다). 사용자가 보고서를 요청한 회차면 이어서 `load-test-report` 를 부르고, 그 스킬의 9-1단계와 10단계대로 LoadGenalyzer 에 기록하고 HTML 보고서를 PageDrive 에 올려 두 주소를 알립니다(PageDrive 는 2026-10-06, LoadGenalyzer 는 2026-10-14 사용자 결정, 둘 다 묻지 않고 항상).
+8. 끝나면 `capture_stop` 을 부르고 `mysql_capture` 를 `true` 로 바꿉니다. 이 값이 `started` 로 남아 있으면 통계를 닫지 않은 것이니 다음 세션이 이어 갈 때 여기부터 합니다. `get_task_detail` 의 `startedAt`, `completedAt` 으로 `run.md` 의 구간을 채웁니다. 상태가 `Completed` 가 아니면(`Failed`, `Canceled`, `PartiallyFailed`) 상태를 그대로 적고, `results` 의 에이전트별 `errorMessage` 에 실패 사유가 있는지 봅니다. 4-1 에서 등록한 LoadGenalyzer 회차는 [genalyzer/alert.md](../genalyzer/alert.md) 6단계대로 `announce` 의 `end` 로 종료를 알리고, 실제 종료가 예정과 다르면 `save_run` 의 `ended_at` 으로 구간을 고치고, 아니면 `collect_run` 으로 지표를 다시 뜹니다.
+9. 사용자에게 태스크 번호, 구간(KST 와 UTC), 상태를 알립니다. 분석은 [report/report.md](../report/report.md) 가 합니다. [start.md](../start.md) 로 건 회차면 여기서 멈추지 않고 [finish.md](../finish.md) 로 넘깁니다(회차가 작거나 짧아도 같습니다). 사용자가 보고서를 요청한 회차면 이어서 [report/report.md](../report/report.md) 를 열어 따르고, 그 문서의 9-1단계와 10단계대로 LoadGenalyzer 에 기록하고 HTML 보고서를 PageDrive 에 올려 두 주소를 알립니다(PageDrive 는 2026-10-06, LoadGenalyzer 는 2026-10-14 사용자 결정, 둘 다 묻지 않고 항상).
 
 ## 절차: 중단
 
 1. `get_last_task_no` 로 실행 중·예약 회차를 찾아 사용자에게 보입니다. 번호를 사용자가 준 경우에도 `get_task_detail` 로 이름과 상태를 한 번 보입니다.
 2. 사용자가 확인하면 `node LoadGen/Deploy/hub-task.js stop <taskNo>` 를 돌립니다. 중지 API 가 없어 이것만 화면으로 합니다. 뒤에 `get_task_detail` 로 예약이면 `ReservedCanceled`, 실행 중이면 `Canceled` 로 바뀐 것을 확인합니다.
-3. 그 회차의 `run.md` 가 있으면 상태를 "중단" 으로 고치고 종료 시각을 채웁니다. 분석 스킬이 잘린 구간임을 알아야 합니다.
-4. LoadGenalyzer 에 등록한 회차가 있으면 `load-genalyzer-alert-start-test` 6단계대로 `announce` 의 `end` 로 "중간에 멈춤" 과 까닭을 알리고 `save_run` 의 `ended_at` 을 허브 `completedAt` 으로 고칩니다. 사용자가 허브에서 직접 멈췄거나 "이거 중간에 멈췄어" 라고만 말한 경우도 같습니다.
+3. 그 회차의 `run.md` 가 있으면 상태를 "중단" 으로 고치고 종료 시각을 채웁니다. 분석 문서가 잘린 구간임을 알아야 합니다.
+4. LoadGenalyzer 에 등록한 회차가 있으면 [genalyzer/alert.md](../genalyzer/alert.md) 6단계대로 `announce` 의 `end` 로 "중간에 멈춤" 과 까닭을 알리고 `save_run` 의 `ended_at` 을 허브 `completedAt` 으로 고칩니다. 사용자가 허브에서 직접 멈췄거나 "이거 중간에 멈췄어" 라고만 말한 경우도 같습니다.
 
 ## 지금 도는 회차가 있는지만 물었을 때
 
@@ -90,4 +85,4 @@ description: LoadGenHub 에 부하 테스트 회차를 걸고, 끝나기를 기�
 - `hub-task.js stop` 은 화면 표의 첫 페이지(최근 10개)만 읽습니다. 오래된 태스크 번호를 주면 "첫 페이지에 없습니다" 가 납니다. 그 회차는 `get_task_detail` 로 봅니다.
 - `hub-task.js` 는 화면 글자에 묶여 있습니다. "테스트 중지", "테스트 예약 취소", 상태 칩의 "실행 중"·"완료"·"중단" 이 바뀌면 스크립트가 멈춥니다. 그때는 `--headed` 로 창을 띄워 무엇이 바뀌었는지 보고 `hub-task.js` 의 그 글자만 고칩니다.
 - 지금까지의 회차는 전부 길이 3600초로 걸고 손으로 중단했습니다. 길이를 정확히 주면 에이전트가 시간에 맞춰 끊어 주므로 중단할 필요가 없습니다.
-- 에이전트가 LoadGen 을 `./scripts/LoadGen` 으로 띄우므로 에이전트의 SVN 이 옛 빌드면 옛 LoadGen 이 돕니다. 빌드 확인은 분석 스킬이 `app.start` 로 합니다. 새 빌드를 올려야 하면 `LoadGen/LoadGenToSvnBuild.bat` 이 먼저입니다.
+- 에이전트가 LoadGen 을 `./scripts/LoadGen` 으로 띄우므로 에이전트의 SVN 이 옛 빌드면 옛 LoadGen 이 돕니다. 빌드 확인은 분석 문서가 `app.start` 로 합니다. 새 빌드를 올려야 하면 `LoadGen/LoadGenToSvnBuild.bat` 이 먼저입니다.

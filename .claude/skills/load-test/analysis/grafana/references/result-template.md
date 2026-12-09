@@ -1,6 +1,6 @@
 # grafana.md 틀
 
-회차 폴더 `LoadGenTestServer/Docs/perf/runs/<YYYY-MM-DD-HHMM>/grafana.md` 에 씁니다. 머리의 YAML 은 `load-test-report` 가 읽는 부분이라 키 이름을 바꾸지 않습니다. `verdict` 는 `ok`, `warn`, `fail`, `unread` 넷 중 하나입니다.
+회차 폴더 `LoadGenTestServer/Docs/perf/runs/<YYYY-MM-DD-HHMM>/grafana.md` 에 씁니다. 머리의 YAML 은 [report/report.md](../../../report/report.md) 가 읽는 부분이라 키 이름을 바꾸지 않습니다. `verdict` 는 `ok`, `warn`, `fail`, `unread` 넷 중 하나입니다.
 
 ```markdown
 ---
@@ -64,7 +64,7 @@ unread: ["운영체제 소켓 수 (자빅스에 항목 없음)"]
 
 ## 2. 지표 표
 
-12개 묶음 순서로. Prometheus 에 없는 묶음(9 동기화, 11 느린 쿼리)은 "다른 스킬" 이라고 적습니다.
+12개 묶음 순서로. Prometheus 에 없는 묶음(9 동기화, 11 느린 쿼리)은 "다른 문서" 이라고 적습니다.
 
 ## 3. 판정 세 표
 

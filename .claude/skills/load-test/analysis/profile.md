@@ -1,15 +1,10 @@
----
-name: load-analysis-profile
-description: 게임 서버 장비에 ssh 로 붙어 dotnet-trace 로 CPU 프로파일을 받고, PC 로 가져와 ProfileAgent analyze 로 분석해 회차 폴더에 profile/report.json, report.md 를 남긴 뒤 병목 스레드와 메서드를 읽어 준다. "프로파일 받아줘", "dotnet-trace 걸어줘", "지금 서버 CPU 어디에 쓰는지 봐줘", "회차에 프로파일 붙여줘", "62번 프로파일 가져와서 분석해줘" 같은 요청에 쓴다. dotnet-gcdump 로 힙 덤프를 받아 많이 쓰는 메모리와 누수를 판정하는 것(memory/report.json)도 이 스킬이 한다("메모리 덤프 받아줘", "누수 있는지 봐줘"). 회차를 거는 것은 load-hub-start, 보고서에 합치는 것은 load-test-report 의 몫이다.
----
-
 # 원격 dotnet-trace 프로파일과 dotnet-gcdump 메모리 덤프
 
-> **사용자에게 물을 때는 질문 카드(`AskUserQuestion`)로 묻습니다.** 글로 번호 붙인 질문을 늘어놓지 않습니다. 카드 한 번에 4개까지, 질문마다 첫 선택지는 권하는 답("(권장)"과 근거), 직접 입력은 카드가 붙이는 "기타" 빈칸으로 받고, 질문은 그것만 읽어도 알게 씁니다. 자세한 규칙은 `load-test-start` 의 "사용자에게 묻는 법 (카드)"입니다(사용자 결정 2026-12-08).
+**맡는 일**: 게임 서버 장비에 ssh 로 붙어 dotnet-trace 로 CPU 프로파일을 받고, PC 로 가져와 ProfileAgent analyze 로 분석해 회차 폴더에 profile/report.json, report.md 를 남긴 뒤 병목 스레드와 메서드를 읽어 준다. "프로파일 받아줘", "dotnet-trace 걸어줘", "지금 서버 CPU 어디에 쓰는지 봐줘", "회차에 프로파일 붙여줘", "62번 프로파일 가져와서 분석해줘" 같은 요청에 쓴다. dotnet-gcdump 로 힙 덤프를 받아 많이 쓰는 메모리와 누수를 판정하는 것(memory/report.json)도 이 문서가 한다("메모리 덤프 받아줘", "누수 있는지 봐줘"). 회차를 거는 것은 [hub/hub.md](../hub/hub.md), 보고서에 합치는 것은 [report/report.md](../report/report.md) 의 몫이다.
 
-> **최우선 목표: 로직 스레드의 틱은 언제나 50ms 안입니다** (CLAUDE.md, 2026-10-07). 이 스킬의 모든 판정과 제안은 이 목표 다음입니다. 50ms 를 넘은 틱이 하나라도 있으면 그 회차는 목표 미달이고, 전송 지연은 우선순위가 낮습니다.
+> **최우선 목표: 로직 스레드의 틱은 언제나 50ms 안입니다** (CLAUDE.md, 2026-10-07). 이 문서의 모든 판정과 제안은 이 목표 다음입니다. 50ms 를 넘은 틱이 하나라도 있으면 그 회차는 목표 미달이고, 전송 지연은 우선순위가 낮습니다.
 
-게임 장비에 ssh 로 붙어 dotnet-trace 로 수집하고, 끝나면 PC 로 가져와 분석합니다. 수집, 가져오기, 분석은 `trace-remote.sh` 하나가 하고 분석기는 `Tools/ProfileAgent`(분석 전용)입니다. 자동 보고서의 프로파일은 이 경로가 기본입니다(사용자 결정 2026-10-06). 이 스킬의 값은 명령이 아니라 **수집 시각을 고르는 법과 보고서를 읽는 법**에 있습니다.
+게임 장비에 ssh 로 붙어 dotnet-trace 로 수집하고, 끝나면 PC 로 가져와 분석합니다. 수집, 가져오기, 분석은 `trace-remote.sh` 하나가 하고 분석기는 `Tools/ProfileAgent`(분석 전용)입니다. 자동 보고서의 프로파일은 이 경로가 기본입니다(사용자 결정 2026-10-06). 이 문서의 값은 명령이 아니라 **수집 시각을 고르는 법과 보고서를 읽는 법**에 있습니다.
 
 > 스크립트: `LoadGenTestServer/Docs/perf/tools/trace-remote.sh`(사용법은 머리 주석) / 분석기: `Tools/ProfileAgent/README.md`
 > 설계: `LoadGenTestServer/Docs/design/2026-10-02-auto-profile-pipeline.md` 7장 확정 / 메모리: `2026-10-07-gcdump-memory-analysis.md`, 스크립트 `gcdump-remote.sh`, 분석기 `gcdump-analyze.js`, 규칙 `gcdump-rules.json`
@@ -40,7 +35,7 @@ description: 게임 서버 장비에 ssh 로 붙어 dotnet-trace 로 CPU 프로�
 
 ### 1. 회차와 같이 받기
 
-`load-hub-start` 가 `add_task` 로 회차를 건 직후에 부릅니다.
+[hub/hub.md](../hub/hub.md) 가 `add_task` 로 회차를 건 직후에 부릅니다.
 
 ```bash
 bash LoadGenTestServer/Docs/perf/tools/trace-remote.sh plan <taskNo>
@@ -63,7 +58,7 @@ bash LoadGenTestServer/Docs/perf/tools/trace-remote.sh fetch <taskNo>-1,<taskNo>
 - 수집이 아직 돌면 끝날 때까지 15초마다 기다립니다. 오래 남았으면 Bash 를 뒤에서 돌리고(run_in_background) 끝난 알림을 받습니다.
 - 원본(`.nettrace`), /proc 통계(`.procstat.json`), 수집 시각(`.meta`)을 받고 분석해 `profile/report.json`, `report.md` 를 씁니다. 수집이 둘이면 수집 사이 비교가 붙습니다.
 - 2,000명 기준으로 630초 수집이 원본 171MB, 분석 1분, 작업 집합 1GB 였습니다(#62). 60초 수집은 그 10분의 1쯤입니다. 원본은 `.gitignore` 에 걸려 커밋되지 않습니다.
-- 회차 보고서는 `mkreport.js` 가 `profile/report.json` 을 읽어 참조 절에 표를 넣습니다. 보고서를 다시 만들려면 `load-test-report` 를 부릅니다.
+- 회차 보고서는 `mkreport.js` 가 `profile/report.json` 을 읽어 참조 절에 표를 넣습니다. 보고서를 다시 만들려면 [report/report.md](../report/report.md) 를 열어 따릅니다.
 
 ### 3. 즉석 수집
 
@@ -83,7 +78,7 @@ bash LoadGenTestServer/Docs/perf/tools/trace-remote.sh start <이름> 60
 bash LoadGenTestServer/Docs/perf/tools/gcdump-remote.sh fetch <taskNo>-g1,<taskNo>-g2,<taskNo>-g3 LoadGenTestServer/Docs/perf/runs/<회차>/memory
 ```
 
-- 받은 뒤 `gcdump-analyze.js` 가 바로 돌지만, 그때는 `series.json` 이 아직 없어 기대 개수 검증을 하지 못합니다. 보고서 스킬이 `export-series.js` 를 돌린 뒤 `node LoadGenTestServer/Docs/perf/tools/gcdump-analyze.js <회차 폴더>/memory` 를 한 번 더 돌립니다.
+- 받은 뒤 `gcdump-analyze.js` 가 바로 돌지만, 그때는 `series.json` 이 아직 없어 기대 개수 검증을 하지 못합니다. 보고서 문서가 `export-series.js` 를 돌린 뒤 `node LoadGenTestServer/Docs/perf/tools/gcdump-analyze.js <회차 폴더>/memory` 를 한 번 더 돌립니다.
 - 분석기는 PC 의 `dotnet-gcdump report` 로 덤프를 타입별 크기와 개수로 풀고(`<이름>.heapstat.txt` 에 남김), `memory/report.json`, `report.md` 를 씁니다. `mkreport.js` 가 참조 절에 메모리 표를, `render-report.js` 가 "메모리" 절(힙 구성 막대, 판정 카드, 기대 개수 검증, 덤프 표)을 넣습니다.
 - 판정은 넷입니다. **누수 확인**은 게임 객체 개수가 그 시점의 유저, 몬스터, 셀 수를 넘은 것입니다. **누수 의심**은 인구가 같은 덤프 사이에 문턱(1MB 와 20%, 또는 개수 1,000 과 20%)을 넘게 계속 늘었는데 인구 증가나 전송 대기열 적체로 설명되지 않는 것입니다. 설명된 것은 "유저 증가로 설명됨", "대기열 적체로 설명됨", "포화로 가는 증가", "기대 개수 안" 으로 남습니다. "포화로 가는 증가" 는 개수가 그대로이고 마지막 덤프 사이의 증가 속도가 첫 덤프 사이의 절반 아래로 준 것입니다(#69 의 웨이포인트 배열). 개수가 그대로인데 속도가 줄지 않으면 컬렉션 하나가 끝없이 자라는 모양이라 누수 의심으로 남습니다. 문턱과 기대 개수 규칙은 `gcdump-rules.json` 에 있습니다.
 - 10분 회차의 덤프 세 번으로는 의심까지만 판정합니다. 의심이 나오면 같은 인구로 더 긴 회차(30분 이상)에서 같은 타입이 계속 느는지 보자고 제안합니다. 붙잡고 있는 경로(루트)는 `.gcdump` 를 Visual Studio 나 PerfView 로 열어 사람이 봅니다.
@@ -115,4 +110,4 @@ bash LoadGenTestServer/Docs/perf/tools/gcdump-remote.sh fetch <taskNo>-g1,<taskN
 - **램프업 중 덤프는 인구 비교에서 뺍니다.** 분석기가 마지막 덤프와 객체 수가 5% 안인 덤프끼리만 견줍니다. 기대 개수는 덤프를 담은 10초 구간의 앞뒤 요약 중 큰 값으로 잡습니다. 앞 요약만 보면 덤프하는 몇 초 사이에 들어온 유저 때문에 거짓 양성이 납니다(2026-10-07 로컬 검증).
 - 2,000명(힙 145MB)에서 덤프 하나는 3.6~3.8초였고 그 10초 구간의 처리 시간 평균이 20ms, 최대가 354ms 였습니다(#69).
 - 장비의 덤프는 `/var/lib/gcdump-remote` 에 남습니다. 하나에 수십 MB 라 쌓이면 지웁니다. PC 의 `.gcdump` 는 `.gitignore` 에 걸립니다.
-- dotTrace 는 이 스킬의 대상이 아닙니다. 스냅숏을 dotTrace 로만 열 수 있어 보고서에 숫자로 넣을 수 없고, 병목 하나를 화면으로 깊이 볼 때 사람이 따로 받습니다.
+- dotTrace 는 이 문서의 대상이 아닙니다. 스냅숏을 dotTrace 로만 열 수 있어 보고서에 숫자로 넣을 수 없고, 병목 하나를 화면으로 깊이 볼 때 사람이 따로 받습니다.
