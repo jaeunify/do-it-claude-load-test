@@ -42,19 +42,29 @@
 
 `save_project`에 넣을 값을 표로 보여 주고 "이대로 만들까요?"라고 묻습니다. 동의를 받은 뒤에 부릅니다. 원본이 없으면 2-1 의 장비와 지표도 같은 표에 넣어 한 번에 묻습니다. 테스트를 걸어 달라는 말은 프로젝트를 만드는 동의가 아닙니다. 테스트를 거는 도중에 이 문서를 부른 경우에도 이 질문은 따로 합니다(테스트는 그동안 계속 돕니다).
 
-만들 때는 `grafana_url`, `zabbix_datasource_uid`, `hub_url`을 넣지 않습니다. Grafana 토큰과 허브 API 키는 사람만 넣을 수 있고, 주소는 키가 저장된 뒤에야 고칠 수 있습니다. 뷰어 서버에서 Grafana가 닿지 않아 PC에서 뜨는 프로젝트(`grafana_mode`가 `pc`)만 예외입니다.
+만들 때는 `grafana_url`, `zabbix_datasource_uid`, `hub_url`을 넣지 않습니다. Grafana 토큰과 허브 API 키는 사람만 넣을 수 있고, 주소는 키가 저장된 뒤에야 고칠 수 있습니다. 뷰어 서버에서 Grafana가 닿지 않아 PC에서 뜨는 프로젝트(`grafana_mode`가 `pc`)만 예외입니다. 연결은 만든 뒤 5단계에서 채웁니다. 이 질문의 카드에 "연결은 만든 뒤 넣을 값을 알려 드리고 확인까지 합니다"를 한 줄 적습니다.
 
 ## 4. 만든 뒤에 확인합니다
 
 - `get_metric_config`로 묶음, 장비, 지표가 복사됐는지 봅니다. 장비 이름이 앞 차수와 다르면 `save_host`로 고칠 것을 사용자에게 알립니다.
 - 뷰어가 Prometheus에 닿는 프로젝트면 테스트 시작 신호(`live_query`)를 둘지 묻습니다. 넣기 전에 `preview_metric`으로 그 질의가 선 하나를 내는지 봅니다.
 
-## 5. 사람이 할 일을 알립니다
+## 5. 연결(허브, Grafana)을 채웁니다
 
-끝에 이 둘을 꼭 말합니다.
+"사람이 채우세요"로 넘기고 끝내지 않습니다(사용자 지적 2026-12-09, 하늘보리 `skybarley` 를 만든 뒤 연결을 사람에게만 맡김). Claude 가 값을 찾고, 넣을 수 있는 것은 넣고, 사람이 넣어야 하는 것은 정확히 무엇을 어디에 넣을지 카드로 물은 뒤 넣었는지 확인까지 합니다.
 
-- 설정의 프로젝트 탭에서 Grafana 주소와 토큰, LoadGenHub 주소와 API 키를 채웁니다.
-- 프로젝트 주소는 `/{project}`입니다.
+1. **값을 찾습니다.**
+   - LoadGenHub 주소: [hub/hub.md](../hub/hub.md) 의 허브 주소(`http://34.64.217.135:8080`)입니다. 이 묶음이 이미 아는 값이니 묻지 않습니다.
+   - Grafana 주소와 자빅스 데이터소스 uid: Grafana MCP `grafana_api_request` 로 `/api/frontend/settings` 를 읽어 `appUrl` 과 자빅스 데이터소스(`type` 에 zabbix)의 uid 를 찾습니다. `appUrl` 이 `localhost` 처럼 밖에서 열 수 없는 주소면 Grafana 주소는 사용자에게 묻습니다(2026-12-09 부하 환경 Grafana 가 `http://localhost:3000/` 을 돌려줌). 자빅스 uid 가 여럿이면 후보로 보입니다.
+2. **도구로 넣을 수 있는지 봅니다.** `save_project` 는 주소만 따로 받지 않습니다. 허브 주소를 키 없이 넣으면 "LoadGenHub 주소가 있으면 API 키도 적습니다"로 거절합니다(2026-12-09 확인). 토큰과 키는 도구가 받지 않고, Claude 도 대화로 받지 않습니다. 그래서 `grafana_mode` 가 `pc` 인 프로젝트의 Grafana 주소와 uid 말고는 사람이 프로젝트 탭에서 키와 함께 넣어야 합니다.
+3. **설정 화면을 브라우저에 띄우고 비밀이 아닌 칸은 미리 채웁니다(사용자 결정 2026-12-09: "입력하기 편하게 띄워 줘").** 내장 브라우저(없으면 Playwright 나 Chrome)로 `http://34.64.249.68:5001/{project}/settings?tab=project` 를 엽니다. Grafana 주소, 자빅스 uid, 허브 주소 칸은 Claude 가 채웁니다. 토큰과 API 키 칸은 비워 두고 저장도 누르지 않습니다. 브라우저 칸이 가려져 있으면(`tabs_context` 가 hidden) 데스크톱 앱에서 Ctrl+Shift+B(Mac 은 Cmd+Shift+B)로 띄워 달라고 합니다. 부하 환경 Grafana 는 `http://34.64.249.68:3000`, 자빅스 uid 는 화면이 권하는 `ffzleqpzuyz28b` 입니다(2026-12-09 사용자 답과 화면 확인).
+   그다음 카드로 묻습니다. 질문 글에 넣을 값을 그대로 적습니다. 예: "LoadGenalyzer(`http://34.64.249.68:5001`) 설정 > 프로젝트 탭 > 하늘보리에 허브 주소 `http://34.64.217.135:8080` 과 허브 API 키, Grafana 주소와 토큰, 자빅스 uid `<uid>` 를 넣어 주시겠어요? 넣으면 제가 확인합니다." 선택지는 "지금 넣음(권장)", "나중에 넣음" 입니다. Grafana 주소를 모르면 같은 카드에 "Grafana 주소" 질문을 따로 둡니다.
+4. **넣었다고 하면 확인합니다.** `list_projects` 의 `hubUrl`, `hasHubApiKey`, `grafanaUrl`, `hasGrafanaToken` 을 봅니다. Grafana 가 붙었으면 `list_grafana(project)` 로 자빅스 호스트 목록을 받아, 장비마다 `list_grafana(label_value=...)` 로 호스트를 찾고 `save_host` 의 `grafana_host` 로 붙입니다. 이것도 2단계의 동의 표에 들어 있던 장비이므로 따로 묻지 않습니다. 묶음 안 장비가 모두 호스트를 가지면 뷰어가 CPU, 메모리 지표를 더합니다.
+5. **나중에 넣는다고 하면** `run.md` 비고에 "LoadGenalyzer 연결(허브, Grafana) 비어 있음, 사람이 넣기로 함"을 적고, [finish.md](../finish.md) 6단계 알림에 한 줄 다시 적습니다.
+
+끝에 프로젝트 주소 `/{project}` 를 알립니다.
+
+> 개선 요청(열림, 2026-12-09): `save_project` 가 허브 주소만 먼저 받거나, Grafana 의 `pc` 모드처럼 PC 환경 변수의 키를 쓰게 하면 Claude 가 사람 손 없이 연결을 끝낼 수 있습니다. 뷰어 코드는 `C:\Workspaces\load-test\loadgenalyzer` 입니다.
 
 ## 하지 않는 것
 
