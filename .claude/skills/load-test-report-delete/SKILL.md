@@ -1,6 +1,6 @@
 ---
-name: load-hub-delete
-description: Claude 가 쓴 부하 회차 분석이 틀렸을 때 그 분석을 거둔다. 로컬 보고서(md, HTML)를 지우고, LoadGenalyzer 회차에 Claude 가 올린 보고서, 결과 문장, 메모를 지운다. PageDrive 는 건드리지 않는다. "76번 분석 지워줘", "이 보고서 틀렸어 삭제해", "분석 결과 거둬줘", "LoadGenalyzer 보고서 지워줘" 같은 요청에 쓴다. 분석을 고쳐 다시 쓰는 것은 load-hub-report 의 몫이다.
+name: load-test-report-delete
+description: Claude 가 쓴 부하 회차 분석이 틀렸을 때 그 분석을 거둔다. 로컬 보고서(md, HTML)를 지우고, LoadGenalyzer 회차에 Claude 가 올린 보고서, 결과 문장, 메모를 지운다. PageDrive 는 건드리지 않는다. "76번 분석 지워줘", "이 보고서 틀렸어 삭제해", "분석 결과 거둬줘", "LoadGenalyzer 보고서 지워줘" 같은 요청에 쓴다. 분석을 고쳐 다시 쓰는 것은 load-test-report 의 몫이다.
 ---
 
 # 회차 분석 삭제
@@ -42,7 +42,7 @@ PageDrive 는 삭제(휴지통) API 를 찾지 못해 건드리지 않습니다(
    - PageDrive 주소: run.md 머리의 `pagedrive:` 줄. 지우지 않고 보여 주기만 합니다.
 2. **목록을 보여 주고 동의를 받습니다.** 위 표의 모양으로 "지울 것" 과 "남는 것" 을 나눠 보입니다. 사람이 코멘트를 단 Claude 메모가 있으면 그 메모를 지울지 따로 묻습니다. 동의가 없으면 아무것도 지우지 않고 끝냅니다.
 3. **LoadGenalyzer 를 먼저 지웁니다.** 로컬보다 먼저 하는 이유는 되돌릴 수 없는 쪽이 실패하면 로컬을 그대로 두고 멈추기 위해서입니다.
-   1. Claude 보고서마다 `save_run` 에 `run_id`, `report_id`, `report: ""` 를 주어 지웁니다. 결과 문장은 `save_run` 에 `result: ""` 로 지웁니다. 보고서의 일부만 틀린 경우는 이 스킬이 아니라 수정이고, 그때는 고친 보고서 전체를 같은 `report_id` 로 다시 올립니다(`load-hub-report` 9-1).
+   1. Claude 보고서마다 `save_run` 에 `run_id`, `report_id`, `report: ""` 를 주어 지웁니다. 결과 문장은 `save_run` 에 `result: ""` 로 지웁니다. 보고서의 일부만 틀린 경우는 이 스킬이 아니라 수정이고, 그때는 고친 보고서 전체를 같은 `report_id` 로 다시 올립니다(`load-test-report` 9-1).
    2. Claude 메모마다 `delete_memo` 를 부릅니다.
    3. `get_run` 을 다시 읽어 Claude 보고서와 결과 문장, Claude 메모가 남지 않았는지 확인합니다.
 4. **로컬 보고서를 지웁니다.** git 이 추적하는 파일은 `git rm -q <파일>`, 추적하지 않는 파일은 `rm` 으로 지웁니다. run.md 와 결과 파일은 남깁니다.
@@ -55,4 +55,4 @@ PageDrive 는 삭제(휴지통) API 를 찾지 못해 건드리지 않습니다(
 - `delete_memo` 는 2026-10-07 에 LoadGenalyzer MCP 에 더했습니다. metric 장비의 `loadgenalyzer-mcp` 컨테이너를 다시 빌드하기 전에는 도구가 보이지 않습니다. 그때는 메모를 지우지 못한다고 알리고 메모 번호와 주소를 보여 사용자가 화면에서 지우게 합니다.
 - LoadGenalyzer 의 회차 번호는 둘입니다. 도구의 `run_id` 는 저장 번호(id)이고 화면의 번호는 표시 번호(label)입니다. 사용자에게는 "회차 76(id 70)" 처럼 둘 다 말합니다.
 - 회차 삭제와 판정 변경은 사람 몫이라 MCP 에 도구가 없습니다. 회차까지 없애야 하면 사용자가 뷰어 화면에서 지웁니다.
-- PageDrive 는 같은 이름으로 다시 올리면 파일이 하나 더 생깁니다. 분석을 고쳐 다시 올릴 때는 load-hub-report 10단계의 `--again` 규칙을 따르고, 옛 주소는 사용자가 지우게 알립니다.
+- PageDrive 는 같은 이름으로 다시 올리면 파일이 하나 더 생깁니다. 분석을 고쳐 다시 올릴 때는 load-test-report 10단계의 `--again` 규칙을 따르고, 옛 주소는 사용자가 지우게 알립니다.

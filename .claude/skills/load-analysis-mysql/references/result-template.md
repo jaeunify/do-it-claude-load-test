@@ -1,6 +1,6 @@
 # mysql.md 틀
 
-회차 폴더 `LoadGenTestServer/Docs/perf/runs/<YYYY-MM-DD-HHMM>/mysql.md` 에 씁니다. 머리의 YAML 은 `load-hub-report` 가 읽는 부분이라 키 이름을 바꾸지 않습니다. `verdict` 는 `ok`, `warn`, `fail`, `unread` 넷 중 하나입니다.
+회차 폴더 `LoadGenTestServer/Docs/perf/runs/<YYYY-MM-DD-HHMM>/mysql.md` 에 씁니다. 머리의 YAML 은 `load-test-report` 가 읽는 부분이라 키 이름을 바꾸지 않습니다. `verdict` 는 `ok`, `warn`, `fail`, `unread` 넷 중 하나입니다.
 
 ```markdown
 ---

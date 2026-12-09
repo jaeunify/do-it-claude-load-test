@@ -1,5 +1,5 @@
 ---
-name: load-hub-report
+name: load-test-report
 description: 부하 회차 하나의 분석 결과(grafana.md, pglog.md, mysql.md, dump.md)를 합쳐 판정 한 줄과 보고서를 쓰고, 같은 내용을 LoadGenalyzer 회차(의도, 결과, 보고서, 메모)에 올리고 HTML 보고서를 PageDrive 에 올린다. 결과 파일이 없으면 분석 스킬을 차례로 부르고, 조건이 같은 이전 회차가 있으면 지표를 나란히 놓아 개선·비슷함·퇴보·주의를 판정한다. "회차 보고서 써줘", "28번 테스트 결과 정리해줘", "이번 회차 어땠어", "이전 빌드랑 비교해줘", "분석 전부 돌려서 문서로 만들어줘" 같은 요청에 쓴다. 회차를 걸거나 중단하는 것은 load-hub-start 의 몫이다.
 ---
 

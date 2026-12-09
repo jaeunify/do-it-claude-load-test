@@ -1,6 +1,6 @@
 ---
 name: load-test-record
-description: 끝났거나 중간에 멈춘 부하 테스트 하나를 기록으로 마무리합니다. 테스트 절차와 판정 기준은 Confluence 서비스 안정성 테스트(CHQDA 613483784)를 따릅니다. LoadGenalyzer 에 종료를 알리고 회차 구간을 실제 종료로 맞춘 뒤, 분석과 보고서(load-hub-report)를 돌려 LoadGenalyzer 회차에 결과, 판정 권고, 이슈를 남깁니다(load-genalyzer-record-test). load-test-start 가 테스트가 끝나 깨어났을 때, 그리고 "테스트 끝났어 기록해 줘", "이거 중간에 멈췄어", "209번 결과 기록해 줘", "이번 테스트 정리해 줘" 같은 요청에 씁니다. 테스트를 거는 것은 load-test-start, 분석이 틀려 거두는 것은 load-hub-delete 의 몫입니다.
+description: 끝났거나 중간에 멈춘 부하 테스트 하나를 기록으로 마무리합니다. 테스트 절차와 판정 기준은 Confluence 서비스 안정성 테스트(CHQDA 613483784)를 따릅니다. LoadGenalyzer 에 종료를 알리고 회차 구간을 실제 종료로 맞춘 뒤, 분석과 보고서(load-test-report)를 돌려 LoadGenalyzer 회차에 결과, 판정 권고, 이슈를 남깁니다(load-genalyzer-record-test). load-test-start 가 테스트가 끝나 깨어났을 때, 그리고 "테스트 끝났어 기록해 줘", "이거 중간에 멈췄어", "209번 결과 기록해 줘", "이번 테스트 정리해 줘" 같은 요청에 씁니다. 테스트를 거는 것은 load-test-start, 분석이 틀려 거두는 것은 load-test-report-delete 의 몫입니다.
 ---
 
 # 테스트 기록
@@ -13,7 +13,7 @@ description: 끝났거나 중간에 멈춘 부하 테스트 하나를 기록으�
 |---|---|---|
 | 1 | `load-hub-start` 8단계 | MySQL 통계 닫기, `run.md` 구간과 상태 채우기 |
 | 2 | `load-genalyzer-alert-start-test` 6단계 | `announce` 종료 알림, 회차 `ended_at` 고치기나 `collect_run` |
-| 3 | `load-hub-report` | 분석 스킬 돌리기, 판정 한 줄, 보고서, LoadGenalyzer 의도·결론·메모, PageDrive |
+| 3 | `load-test-report` | 분석 스킬 돌리기, 판정 한 줄, 보고서, LoadGenalyzer 의도·결론·메모, PageDrive |
 | 4 | `load-genalyzer-record-test` 4, 6단계 | 결과 한두 문장, 판정 권고, 이슈 관찰 |
 
 > **최우선 목표: 로직 스레드의 틱은 언제나 50ms 안입니다.** 판정과 결과는 이 목표 다음입니다.
@@ -32,7 +32,7 @@ description: 끝났거나 중간에 멈춘 부하 테스트 하나를 기록으�
 
 - 허브 번호를 받습니다. `load-test-start` 가 넘긴 번호, 사용자가 말한 번호, 그것도 없으면 `get_last_task_no("Running")`, 없으면 `get_last_task_no("Completed")` 와 그 `get_task_detail` 을 보이고 이 테스트가 맞는지 묻습니다.
 - `LoadGenTestServer/Docs/perf/runs/*/run.md` 에서 그 번호의 `run.md` 를 찾습니다. LoadGenalyzer 회차는 `run.md` 의 `loadgenalyzer:` 주소나 `list_runs` 의 허브 번호로 찾습니다.
-- LoadGenalyzer 회차가 없으면(시작 때 등록하지 못한 테스트) 3단계의 `load-hub-report` 9-1 이 만듭니다. 2단계의 구간 고치기는 건너뛰고 종료 알림만 합니다.
+- LoadGenalyzer 회차가 없으면(시작 때 등록하지 못한 테스트) 3단계의 `load-test-report` 9-1 이 만듭니다. 2단계의 구간 고치기는 건너뛰고 종료 알림만 합니다.
 
 ## 1. 허브 쪽을 닫습니다
 
@@ -52,7 +52,7 @@ description: 끝났거나 중간에 멈춘 부하 테스트 하나를 기록으�
 
 ## 3. 분석하고 보고서를 씁니다
 
-`load-hub-report` 를 이 회차로 부릅니다. 그 스킬이 분석 스킬을 차례로 돌리고, 판정 한 줄과 보고서를 쓰고, LoadGenalyzer 회차에 의도(비어 있을 때만), 결론, 메모를 적고, PageDrive 에 올립니다. 이 스킬은 그 결과를 다시 쓰지 않습니다.
+`load-test-report` 를 이 회차로 부릅니다. 그 스킬이 분석 스킬을 차례로 돌리고, 판정 한 줄과 보고서를 쓰고, LoadGenalyzer 회차에 의도(비어 있을 때만), 결론, 메모를 적고, PageDrive 에 올립니다. 이 스킬은 그 결과를 다시 쓰지 않습니다.
 
 - 중간에 멈춘 테스트는 구간이 잘린 것임을 `run.md` 상태로 알고 판정합니다. 1분도 안 돈 테스트처럼 분석할 것이 없으면 사용자에게 알리고 3단계를 건너뛰되, 4단계(결과 한 줄과 판정)는 꼭 적습니다.
 - 유저 수가 적거나 짧은 회차(봇 적합성 시험, 스모크)도 줄이지 않습니다. 분석 스킬이 돌 만한 구간(1분 이상)이면 3단계를 그대로 합니다. 회차의 목적에 딸린 검사(적합성 시험 C0~C11 등)는 이 단계에서 같이 돌려 결과를 보고서와 4단계에 넣습니다(사용자 결정 2026-12-07).
@@ -60,7 +60,7 @@ description: 끝났거나 중간에 멈춘 부하 테스트 하나를 기록으�
 
 ## 4. 결과, 판정, 이슈를 남깁니다
 
-`load-genalyzer-record-test` 4, 6단계를 따릅니다. `load-hub-report` 가 이미 쓴 것(결론, 메모)은 다시 쓰지 않습니다.
+`load-genalyzer-record-test` 4, 6단계를 따릅니다. `load-test-report` 가 이미 쓴 것(결론, 메모)은 다시 쓰지 않습니다.
 
 - `result`: 의도에 답하는 한두 문장입니다. 보고서의 판정 한 줄과 핵심 숫자에서 옮깁니다. 중간에 멈췄으면 그 사실을 첫 문장에 씁니다.
 - `verdict`: AI 가 정하지 않습니다. 보고서 판정을 근거로 `pass`, `caution`, `fail` 가운데 하나를 권하고 사용자가 고른 것을 적습니다.
@@ -86,5 +86,5 @@ description: 끝났거나 중간에 멈춘 부하 테스트 하나를 기록으�
 
 - 허브 번호, LoadGenalyzer 회차 표시 번호와 주소, 구간(KST), 상태(끝남, 중간에 멈춤)
 - 판정 한 줄, 결과 문장, 권하는 판정, 이슈 몇 건, 단계를 옮긴 이슈
-- PageDrive 주소(`load-hub-report` 가 올렸으면)
+- PageDrive 주소(`load-test-report` 가 올렸으면)
 - 구간을 고쳤으면 그 사실

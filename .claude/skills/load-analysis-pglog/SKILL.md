@@ -1,6 +1,6 @@
 ---
 name: load-analysis-pglog
-description: 부하 회차 하나의 구간을 받아 로그 DB(PostgreSQL std_log 의 server_log, loadgen_log)를 읽어 서버 오류, LoadGen 오류의 소음과 실제 실패 분류, 실패율, world.summary 의 틱·단계·동기화·GC 구간 값을 뽑고 회차 폴더에 pglog.md 를 남긴다. "로그 분석해줘", "서버 에러 있었어", "실패한 유저 몇 명이야", "28번 회차 로그 봐줘", "world.summary 값 뽑아줘" 같은 요청에 쓴다. Prometheus 지표는 load-analysis-grafana 의, 느린 쿼리는 load-analysis-mysql 의 몫이고 합치는 것은 load-hub-report 의 몫이다.
+description: 부하 회차 하나의 구간을 받아 로그 DB(PostgreSQL std_log 의 server_log, loadgen_log)를 읽어 서버 오류, LoadGen 오류의 소음과 실제 실패 분류, 실패율, world.summary 의 틱·단계·동기화·GC 구간 값을 뽑고 회차 폴더에 pglog.md 를 남긴다. "로그 분석해줘", "서버 에러 있었어", "실패한 유저 몇 명이야", "28번 회차 로그 봐줘", "world.summary 값 뽑아줘" 같은 요청에 쓴다. Prometheus 지표는 load-analysis-grafana 의, 느린 쿼리는 load-analysis-mysql 의 몫이고 합치는 것은 load-test-report 의 몫이다.
 ---
 
 # PostgreSQL 로그 분석

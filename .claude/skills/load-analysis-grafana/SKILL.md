@@ -1,6 +1,6 @@
 ---
 name: load-analysis-grafana
-description: 부하 회차 하나의 구간을 받아 부하 환경 Grafana(Prometheus)에서 자원·처리량·지연·에러율 지표를 읽고 예산 대비, 스펙 대비, 부하 대비로 판정해 회차 폴더에 grafana.md 를 남긴다. "그라파나로 회차 분석해줘", "27번 회차 지표 봐줘", "틱이랑 CPU 어땠어", "에러율 얼마야" 같은 요청에 쓴다. 로그 분석(PostgreSQL)과 느린 쿼리(MySQL)는 다른 스킬의 몫이고, 여러 스킬 결과를 합쳐 보고서를 쓰는 것은 load-hub-report 의 몫이다.
+description: 부하 회차 하나의 구간을 받아 부하 환경 Grafana(Prometheus)에서 자원·처리량·지연·에러율 지표를 읽고 예산 대비, 스펙 대비, 부하 대비로 판정해 회차 폴더에 grafana.md 를 남긴다. "그라파나로 회차 분석해줘", "27번 회차 지표 봐줘", "틱이랑 CPU 어땠어", "에러율 얼마야" 같은 요청에 쓴다. 로그 분석(PostgreSQL)과 느린 쿼리(MySQL)는 다른 스킬의 몫이고, 여러 스킬 결과를 합쳐 보고서를 쓰는 것은 load-test-report 의 몫이다.
 ---
 
 # Grafana 지표 분석

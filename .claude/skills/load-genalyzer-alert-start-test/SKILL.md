@@ -102,6 +102,6 @@ load-hub-start 8단계(끝남)나 중단 절차에서, 또는 사용자가 "이�
 
 ## 하지 않는 것
 
-- 판정, 결과, 보고서는 적지 않습니다. `load-genalyzer-record-test`, `load-hub-report` 의 몫입니다.
+- 판정, 결과, 보고서는 적지 않습니다. `load-genalyzer-record-test`, `load-test-report` 의 몫입니다.
 - 사람이 적어 둔 의도를 덮지 않습니다.
 - 회차 삭제는 사람이 화면에서 합니다.

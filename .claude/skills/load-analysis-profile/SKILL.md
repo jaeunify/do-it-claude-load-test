@@ -1,6 +1,6 @@
 ---
 name: load-analysis-profile
-description: 게임 서버 장비에 ssh 로 붙어 dotnet-trace 로 CPU 프로파일을 받고, PC 로 가져와 ProfileAgent analyze 로 분석해 회차 폴더에 profile/report.json, report.md 를 남긴 뒤 병목 스레드와 메서드를 읽어 준다. "프로파일 받아줘", "dotnet-trace 걸어줘", "지금 서버 CPU 어디에 쓰는지 봐줘", "회차에 프로파일 붙여줘", "62번 프로파일 가져와서 분석해줘" 같은 요청에 쓴다. dotnet-gcdump 로 힙 덤프를 받아 많이 쓰는 메모리와 누수를 판정하는 것(memory/report.json)도 이 스킬이 한다("메모리 덤프 받아줘", "누수 있는지 봐줘"). 회차를 거는 것은 load-hub-start, 보고서에 합치는 것은 load-hub-report 의 몫이다.
+description: 게임 서버 장비에 ssh 로 붙어 dotnet-trace 로 CPU 프로파일을 받고, PC 로 가져와 ProfileAgent analyze 로 분석해 회차 폴더에 profile/report.json, report.md 를 남긴 뒤 병목 스레드와 메서드를 읽어 준다. "프로파일 받아줘", "dotnet-trace 걸어줘", "지금 서버 CPU 어디에 쓰는지 봐줘", "회차에 프로파일 붙여줘", "62번 프로파일 가져와서 분석해줘" 같은 요청에 쓴다. dotnet-gcdump 로 힙 덤프를 받아 많이 쓰는 메모리와 누수를 판정하는 것(memory/report.json)도 이 스킬이 한다("메모리 덤프 받아줘", "누수 있는지 봐줘"). 회차를 거는 것은 load-hub-start, 보고서에 합치는 것은 load-test-report 의 몫이다.
 ---
 
 # 원격 dotnet-trace 프로파일과 dotnet-gcdump 메모리 덤프
@@ -63,7 +63,7 @@ bash LoadGenTestServer/Docs/perf/tools/trace-remote.sh fetch <taskNo>-1,<taskNo>
 - 수집이 아직 돌면 끝날 때까지 15초마다 기다립니다. 오래 남았으면 Bash 를 뒤에서 돌리고(run_in_background) 끝난 알림을 받습니다.
 - 원본(`.nettrace`), /proc 통계(`.procstat.json`), 수집 시각(`.meta`)을 받고 분석해 `profile/report.json`, `report.md` 를 씁니다. 수집이 둘이면 수집 사이 비교가 붙습니다.
 - 2,000명 기준으로 630초 수집이 원본 171MB, 분석 1분, 작업 집합 1GB 였습니다(#62). 60초 수집은 그 10분의 1쯤입니다. 원본은 `.gitignore` 에 걸려 커밋되지 않습니다.
-- 회차 보고서는 `mkreport.js` 가 `profile/report.json` 을 읽어 참조 절에 표를 넣습니다. 보고서를 다시 만들려면 `load-hub-report` 를 부릅니다.
+- 회차 보고서는 `mkreport.js` 가 `profile/report.json` 을 읽어 참조 절에 표를 넣습니다. 보고서를 다시 만들려면 `load-test-report` 를 부릅니다.
 
 ### 3. 즉석 수집
 

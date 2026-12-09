@@ -1,6 +1,6 @@
 ---
 name: load-analysis-host
-description: 게임 서버 장비에 ssh 로 붙어 회차 내내 vmstat(1초), pidstat(스레드별 10초), /proc/interrupts 와 /proc/softirqs(10초), perf stat(스레드별 sched_yield, futex, 문맥 교환)을 기록하고, PC 로 가져와 host-analyze.js 로 분석해 회차 폴더에 host/report.json, report.md 를 남긴다. "장비 측정 붙여줘", "문맥 교환 왜 많아", "인터럽트 어디서 나와", "로직 스레드가 CPU 기다리는지 봐줘", "CPU 다 쓰는지 봐줘" 같은 요청에 쓴다. 회차를 거는 것은 load-hub-start, 보고서에 합치는 것은 load-hub-report, 메서드 단위 프로파일은 load-analysis-profile 의 몫이다.
+description: 게임 서버 장비에 ssh 로 붙어 회차 내내 vmstat(1초), pidstat(스레드별 10초), /proc/interrupts 와 /proc/softirqs(10초), perf stat(스레드별 sched_yield, futex, 문맥 교환)을 기록하고, PC 로 가져와 host-analyze.js 로 분석해 회차 폴더에 host/report.json, report.md 를 남긴다. "장비 측정 붙여줘", "문맥 교환 왜 많아", "인터럽트 어디서 나와", "로직 스레드가 CPU 기다리는지 봐줘", "CPU 다 쓰는지 봐줘" 같은 요청에 쓴다. 회차를 거는 것은 load-hub-start, 보고서에 합치는 것은 load-test-report, 메서드 단위 프로파일은 load-analysis-profile 의 몫이다.
 ---
 
 # 장비 측정 (vmstat, pidstat, perf stat, 인터럽트)

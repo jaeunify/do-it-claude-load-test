@@ -1,6 +1,6 @@
 ---
 name: load-analysis-mysql
-description: 부하 회차 하나의 구간을 받아 부하 환경 게임 DB(MySQL std_game)의 performance_schema 를 loadgen_tools 프로시저로 읽어 시간을 많이 먹은 문장, 느린 문장, 커밋 비용, 디스크 지연, 잠금 대기를 뽑고 서버가 잰 DB 지표와 대조해 회차 폴더에 mysql.md 를 남긴다. "DB 느린 쿼리 찾아줘", "MySQL 분석해줘", "커밋이 왜 느려", "28번 회차 DB 봐줘" 같은 요청에 쓴다. 서버 쪽 DB 지표(p95, 워커 대기)는 load-analysis-grafana 가 정본이고, 합치는 것은 load-hub-report 의 몫이다.
+description: 부하 회차 하나의 구간을 받아 부하 환경 게임 DB(MySQL std_game)의 performance_schema 를 loadgen_tools 프로시저로 읽어 시간을 많이 먹은 문장, 느린 문장, 커밋 비용, 디스크 지연, 잠금 대기를 뽑고 서버가 잰 DB 지표와 대조해 회차 폴더에 mysql.md 를 남긴다. "DB 느린 쿼리 찾아줘", "MySQL 분석해줘", "커밋이 왜 느려", "28번 회차 DB 봐줘" 같은 요청에 쓴다. 서버 쪽 DB 지표(p95, 워커 대기)는 load-analysis-grafana 가 정본이고, 합치는 것은 load-test-report 의 몫이다.
 ---
 
 # MySQL 분석
