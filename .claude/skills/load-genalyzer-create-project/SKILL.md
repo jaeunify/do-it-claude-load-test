@@ -23,7 +23,7 @@ description: LoadGenalyzer에 새 프로젝트를 만듭니다. "프로젝트 �
 - 이름(`name`): 화면에 적는 이름입니다(예: 하늘보리: 8차).
 - 복사할 프로젝트(`copy_from`): 묶음, 장비, 지표, 홈 표, 색 기준을 가져옵니다. 회차, 메모, 연결은 복사하지 않습니다. 장비 구성이 비슷한 프로젝트가 있으면 복사를 권합니다. **복사할 프로젝트가 없으면(처음 보는 게임) "2-1. 복사할 원본이 없을 때"를 따릅니다.** 다른 게임의 프로젝트를 원본으로 고르지 않습니다. 장비와 지표 이름이 달라 빈 지표만 생깁니다.
 - Prometheus 주소(`prometheus_url`): 복사한 프로젝트와 같은 Prometheus를 쓰면 `list_projects`의 그 주소를 그대로 옮깁니다. 비우면 Prometheus 지표를 뜨지 않습니다.
-- 지표를 누가 뜨나(`prometheus_mode`, `grafana_mode`): `server`(뷰어 서버가 뜸)와 `pc`(사용자 PC 의 AI 가 떠서 `collect_run` 의 `series` 로 넣음) 중 하나입니다. 뷰어 서버가 그 Prometheus 에 닿는지 모르면 추측하지 않고 묻습니다. `pc` 로 하면 회차가 끝날 때마다 PC 에서 떠 넣어야 한다는 것(`load-test-record` 2단계에서 할 일)도 같이 말합니다.
+- 지표를 누가 뜨나(`prometheus_mode`, `grafana_mode`): `server`(뷰어 서버가 뜸)와 `pc`(사용자 PC 의 AI 가 떠서 `collect_run` 의 `series` 로 넣음) 중 하나입니다. 뷰어 서버가 그 Prometheus 에 닿는지 모르면 추측하지 않고 묻습니다. `pc` 로 하면 회차가 끝날 때마다 PC 에서 떠 넣어야 한다는 것(`load-test-finish` 2단계에서 할 일)도 같이 말합니다.
 
 색(`color`)은 묻지 않고 다른 프로젝트가 쓰지 않는 것을 고릅니다.
 

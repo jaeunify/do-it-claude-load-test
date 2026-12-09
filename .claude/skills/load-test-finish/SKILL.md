@@ -1,13 +1,13 @@
 ---
-name: load-test-record
-description: 끝났거나 중간에 멈춘 부하 테스트 하나를 기록으로 마무리합니다. 테스트 절차와 판정 기준은 Confluence 서비스 안정성 테스트(CHQDA 613483784)를 따릅니다. LoadGenalyzer 에 종료를 알리고 회차 구간을 실제 종료로 맞춘 뒤, 분석과 보고서(load-test-report)를 돌려 LoadGenalyzer 회차에 결과, 판정 권고, 이슈를 남깁니다(load-genalyzer-record-test). load-test-start 가 테스트가 끝나 깨어났을 때, 그리고 "테스트 끝났어 기록해 줘", "이거 중간에 멈췄어", "209번 결과 기록해 줘", "이번 테스트 정리해 줘" 같은 요청에 씁니다. 테스트를 거는 것은 load-test-start, 분석이 틀려 거두는 것은 load-test-report-delete 의 몫입니다.
+name: load-test-finish
+description: 끝났거나 중간에 멈춘 부하 테스트 하나를 마무리합니다(load-test-start 의 짝). 테스트 절차와 판정 기준은 Confluence 서비스 안정성 테스트(CHQDA 613483784)를 따릅니다. LoadGenalyzer 에 종료를 알리고 회차 구간을 실제 종료로 맞춘 뒤, 분석과 보고서(load-test-report)를 돌려 LoadGenalyzer 회차에 결과, 판정 권고, 이슈를 남깁니다(load-genalyzer-record-test). load-test-start 가 테스트가 끝나 깨어났을 때, 그리고 "테스트 끝났어 기록해 줘", "이거 중간에 멈췄어", "209번 결과 기록해 줘", "이번 테스트 정리해 줘" 같은 요청에 씁니다. 테스트를 거는 것은 load-test-start, 분석이 틀려 거두는 것은 load-test-report-delete 의 몫입니다.
 ---
 
-# 테스트 기록
+# 테스트 마무리
 
 > **사용자에게 물을 때는 질문 카드(`AskUserQuestion`)로 묻습니다.** 글로 번호 붙인 질문을 늘어놓지 않습니다. 카드 한 번에 4개까지, 질문마다 첫 선택지는 권하는 답("(권장)"과 근거), 직접 입력은 카드가 붙이는 "기타" 빈칸으로 받고, 질문은 그것만 읽어도 알게 씁니다. 자세한 규칙은 `load-test-start` 의 "사용자에게 묻는 법 (카드)"입니다(사용자 결정 2026-12-08).
 
-테스트 하나를 끝맺는 입구입니다. 실제 일은 세 스킬이 하고, 이 스킬은 순서와 넘겨줄 값을 정합니다.
+테스트 하나를 끝맺는 입구이고, `load-test-start` 의 짝입니다. 실제 일은 세 스킬이 하고, 이 스킬은 순서와 넘겨줄 값을 정합니다.
 
 | 단계 | 하는 스킬 | 하는 것 |
 |---|---|---|
