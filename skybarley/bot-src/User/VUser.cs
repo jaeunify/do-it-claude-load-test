@@ -125,6 +125,13 @@ public sealed class VUser : IUserLogContext
         Release();
     }
 
+    /// <summary>주기 태스크(핑)를 다음 갱신에 바로 돌게 합니다. 그 뒤로는 원래 간격으로 돕니다. 이 유저의 워커에서만 부릅니다.</summary>
+    public void RunPeriodicSoon()
+    {
+        for (int i = 0; i < _periodic.Count; i++)
+            _periodic[i] = (_periodic[i].Task, _periodic[i].IntervalMs, 0);
+    }
+
     /// <summary>유저를 내립니다. 이 유저의 워커에서만 부릅니다. 목록에서 지우는 일은 RunnerManager 가 합니다.</summary>
     public void Release()
     {

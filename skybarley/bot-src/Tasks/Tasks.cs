@@ -79,6 +79,8 @@ public sealed class GameLoginTask : StepTask
                 {
                     if (res.ErrorCode != ErrorCode.Success) { Fail("tcp_login_" + res.ErrorCode); return; }
                     u.TcpLoggedIn = true;
+                    // 첫 핑을 10초 기다리지 않고 다음 갱신에 바로 보냅니다(적합성 시험 C8, 이슈 I-1, #217).
+                    u.RunPeriodicSoon();
                     Succ();
                 });
         });
