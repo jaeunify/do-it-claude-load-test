@@ -1,0 +1,4 @@
+{"source":"pglog.md 6장 단계 표(안정 구간 05:26:26Z~05:27:17Z, world.summary)를 옮김","s_stages":[
+{"stage":"1_spawn","avg_ms":0.001,"max_ms":0.004},{"stage":"2_think","avg_ms":0.172,"max_ms":0.359},{"stage":"3_act","avg_ms":0.056,"max_ms":0.138},
+{"stage":"4_receive","avg_ms":0.043,"max_ms":0.107},{"stage":"5_move","avg_ms":0.150,"max_ms":0.341},{"stage":"7_commit","avg_ms":0.054,"max_ms":0.160},
+{"stage":"8_attack","avg_ms":0.001,"max_ms":0.008},{"stage":"8_enter","avg_ms":0.014,"max_ms":0.114},{"stage":"8_sync","avg_ms":0.293,"max_ms":0.644}]}

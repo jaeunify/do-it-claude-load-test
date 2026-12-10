@@ -31,7 +31,11 @@ host_bench_ms: 1015
 host_info_kst: "2026-12-10 14:09:56"
 started_by: start.md
 report:
+  md: skybarley/2026-12-10-load-run-1410-report.md
   loadgenalyzer: http://34.64.249.68:5001/runs/252
+  pagedrive: https://pagedrive.com2us.com/file/d/12fedf44-caf0-4cd4-b029-d41a58cbeca0
+  pagedrive_id: 12fedf44-caf0-4cd4-b029-d41a58cbeca0
+conformance: caution   # C8 미달, C9 미달(권장). conformance.md
 ---
 
 # 회차 2026-12-10 14:10 (허브 #217)
