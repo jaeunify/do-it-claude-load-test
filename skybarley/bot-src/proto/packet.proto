@@ -1,0 +1,484 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "Packet";
+
+package Packet;
+
+////////////////////////////////////////////////////////////////
+// 프로토콜
+enum PacketProtocol {
+	NONE = 0;
+	CS_PING_REQUEST = 1;
+	SC_PONG_RESPONSE = 2;
+
+	INTERNAL_CONNECT_NOTIFICATION = 3;
+	INTERNAL_DISCONNECT_NOTIFICATION = 4;
+
+	CS_DISCONNECT_REQUEST = 5;
+	SC_DISCONNECT_RESPONSE = 6;
+
+	CS_LOGIN_REQUEST = 8;
+	SC_LOGIN_RESPONSE = 9;
+
+	CS_FIELD_ENTER_REQUEST = 11;
+	SC_FIELD_ENTER_RESPONSE = 12;
+	SC_FIELD_ENTER_NOTIFICATION = 13;
+
+	CS_FIELD_LEAVE_REQUEST = 14;
+	SC_FIELD_LEAVE_RESPONSE = 15;
+	SC_FIELD_LEAVE_NOTIFICATION = 16;
+
+	CS_MOVE_REQUEST = 20;
+	SC_MOVE_RESPONSE = 21;
+	CS_MOVING_REQUEST = 22;
+	SC_MOVING_RESPONSE = 23;
+	CS_STOP_REQUEST = 24;
+	SC_STOP_RESPONSE = 25;
+
+	SC_SYNC_NOTIFICATION = 30;
+
+	// 전투 
+	//
+	// 클라이언트가 보내는 것은 **타겟 지정과 해제뿐**이다. "공격해라"는 패킷은 없다.
+	// 언제 때릴지는 서버의 공격 타이머가 정하고, 클라이언트는 결과 알림만 받는다.
+	//
+	// 번호는 예전 CS_ATTACK_REQUEST 와 같게 두었다. 몸통(target_id)도 같아서
+	// 아직 재생성 안 한 Unity 클라가 그대로 동작한다.
+	CS_SET_TARGET_REQUEST = 40;
+	SC_SET_TARGET_RESPONSE = 41;
+	SC_ATTACK_NOTIFICATION = 42;
+
+	CS_CLEAR_TARGET_REQUEST = 43;
+	SC_CLEAR_TARGET_RESPONSE = 44;
+
+	CS_REVIVE_REQUEST = 45;
+	SC_REVIVE_RESPONSE = 46;
+
+	CS_LOGOUT_REQUEST = 47;
+	SC_LOGOUT_RESPONSE = 48;
+
+	// 출석 체크
+	CS_ATTENDANCE_CHECK_REQUEST = 50;
+	SC_ATTENDANCE_CHECK_RESPONSE = 51;
+	CS_ATTENDANCE_GET_REQUEST = 52;
+	SC_ATTENDANCE_GET_RESPONSE = 53;
+
+	// 캐릭터 (auth.md 5-3)
+	//
+	// 캐릭터는 **게임 서버가 권위**다. 목록·생성·선택이 전부 여기 패킷이고
+	// 로그인 서버에는 캐릭터 API 가 없다 (5-2, 선택 A).
+	// 흐름: 토큰 확인(Lobby) → 목록 → 없으면 생성 → 선택(Character) → 필드 입장(Field)
+	CS_CHARACTER_LIST_REQUEST = 60;
+	SC_CHARACTER_LIST_RESPONSE = 61;
+	CS_CHARACTER_CREATE_REQUEST = 62;
+	SC_CHARACTER_CREATE_RESPONSE = 63;
+	CS_CHARACTER_SELECT_REQUEST = 64;
+	SC_CHARACTER_SELECT_RESPONSE = 65;
+
+	// 자동 사냥 (behavior-tree.md 9-3)
+	//
+	// 클라는 **켜고 끄는 것만** 보낸다. 배회(반경 10)·시야 안 몬스터 타겟·추격·공격은
+	// 전부 서버의 행동트리가 굴린다 — 몬스터가 도는 것과 같은 가지다.
+	CS_AUTO_PLAY_REQUEST = 66;
+	SC_AUTO_PLAY_RESPONSE = 67;
+
+	// 몬스터 처치 보상 (2026-09-16). 서버가 알려 주기만 한다 — 클라가 요청하는 것은 없다.
+	SC_KILL_REWARD_NOTIFICATION = 70;
+
+	// 서버가 유저의 타겟을 놓았다 (2026-10-13). 클라이언트가 지정했거나 자동 사냥이 잡은 타겟을 서버가 놓을 때 그 유저에게만 보낸다.
+	// 예전에는 알리지 않아 클라이언트가 대상이 보이는 채로 공격을 기다렸다. 사유가 대상 죽음이 아니면 클라이언트는 다른 타겟을 고른다.
+	SC_TARGET_LOST_NOTIFICATION = 71;
+}
+
+enum ErrorCode
+{
+	SUCCESS = 0;
+	INVALID_PACKET = 1;
+
+	// Login
+	LOGIN_FAIL_SESSION_INVALID = 10;
+	LOGIN_FAIL_SESSION_NOT_FOUND = 11;
+	LOGIN_FAIL_USER_STATUS_INVALID = 12;
+
+	// Logout
+	LOGOUT_FAIL_USER_NOT_FOUND = 20;
+
+	// Session
+	ENTER_SESSION_FAIL_SESSION_FULL = 50;
+	ENTER_SESSION_FAIL_DUPLICATE_ENTRY = 51;
+	ENTER_SESSION_FAIL_NO_EMPTY_SESSION = 52;
+	REMOVE_USER_FAIL_SESSION_NOT_FOUND = 53;
+
+	// FIELD
+	ENTER_FIELD_FAIL = 100;
+	ENTER_FIELD_FAIL_USER_NOT_FOUND = 101;
+	LEAVE_FIELD_FAIL_USER_NOT_FOUND = 102;
+	ENTER_FIELD_FAIL_INVALID_STATUS = 103;
+	LEAVE_FIELD_FAIL_USER_NOT_IN_FIELD = 104;
+	LEAVE_FIELD_FAIL_INVALID_STATUS = 105;
+	// 캐릭터를 고르지 않고 필드에 들어오려 했다 (auth.md 5-1). 상태가 Lobby 인 채로 온 것이다.
+	ENTER_FIELD_FAIL_NO_CHARACTER = 106;
+
+	// Move
+	MOVE_FAIL_USER_NOT_FOUND = 150;
+	MOVE_FAIL_NOT_ENTERED_FIELD = 151;
+	MOVE_FAIL_INVALID_STATUS = 152;
+	MOVE_FAIL_INVALID_TARGET = 153;
+	MOVE_FAIL_INVALID_STATE = 154;
+	
+	// Moving
+	MOVING_FAIL_USER_NOT_FOUND = 160;
+	MOVING_FAIL_NOT_ENTERED_FIELD = 161;
+	MOVING_FAIL_INVALID_STATUS = 162;
+	MOVING_FAIL_INVALID_POSITION = 163;
+	MOVING_FAIL_INVALID_DISTANCE = 164;
+	MOVING_FAIL_INVALID_STATE = 165;
+
+	// Stop Moving
+	STOP_FAIL_USER_NOT_FOUND = 170;
+	STOP_FAIL_NOT_ENTERED_FIELD = 171;
+	STOP_FAIL_INVALID_STATUS = 172;
+	STOP_FAIL_INVALID_POSITION = 173;
+	STOP_FAIL_INVALID_STATE = 174;
+
+	// Attack
+	SET_ATTACK_FAIL_USER_NOT_FOUND = 200;
+	SET_ATTACK_FAIL_ATTACKER_NOT_IN_FIELD = 201;
+	SET_ATTACK_FAIL_TARGET_NOT_IN_FIELD = 202;
+	SET_ATTACK_FAIL_INVALID_STATUS = 203;
+	SET_ATTACK_FAIL_INVALID_POSITION = 204;
+	SET_ATTACK_FAIL_INVALID_STATE = 205;
+	SET_ATTACK_FAIL_INVALID_TARGET = 206;
+
+	ATTACK_FAIL_NO_TARGET = 210;
+	ATTACK_FAIL_TARGET_NOT_IN_CELL = 211;
+	ATTACK_FAIL_INVALID_POSITION = 212;
+	ATTACK_FAIL_INVALID_DISTANCE = 213;
+	ATTACK_FAIL_INVALID_STATUS = 214;
+	ATTACK_FAIL_INVALID_STATE = 215;
+
+	ATTACK_STOP_FAIL_USER_NOT_FOUND = 220;
+	ATTACK_STOP_FAIL_NOT_IN_FIELD = 221;
+	ATTACK_STOP_FAIL_INVALID_STATE = 222;
+
+	// Revive
+	REVIVE_FAIL_USER_NOT_FOUND = 230;
+	REVIVE_FAIL_NOT_IN_FIELD = 231;
+	REVIVE_FAIL_INVALID_STATE = 232;
+	REVIVE_FAIL_INVALID_STATUS = 233;
+
+	// Character (auth.md 5-3 "오류 코드도 늘어납니다")
+	CHARACTER_FAIL_INVALID_STATUS = 240;   // Lobby 가 아닌데 캐릭터 패킷을 보냈다
+	CHARACTER_FAIL_NAME_INVALID = 241;     // 길이·문자 규칙 위반
+	CHARACTER_FAIL_NAME_DUPLICATE = 242;   // 같은 월드에 같은 이름. DB 의 UNIQUE 가 잡는다 (5-4)
+	CHARACTER_FAIL_TOO_MANY = 243;         // 개수 초과
+	CHARACTER_FAIL_NOT_FOUND = 244;        // 없는 캐릭터이거나 남의 캐릭터. 둘을 가르지 않는다
+	CHARACTER_FAIL_BUSY = 245;             // DB 를 기다리는 중이거나 큐가 가득 찼다. 잠시 뒤 다시
+	CHARACTER_FAIL_DB = 246;               // DB 가 실패했거나 기한이 지났다
+
+	// Auto play
+	AUTO_PLAY_FAIL_NOT_IN_FIELD = 250;     // 필드에 있어야 켤 수 있다
+}
+
+////////////////////////////////////////////////////////////////
+// 테스트
+message CSPingRequest {
+  int32 sequence = 1;
+}
+
+message SCPongResponse {
+	int32 sequence = 1;
+}
+
+////////////////////////////////////////////////////////////////
+// 동기화
+message SyncPosition {
+	float pos_x = 1;
+	float pos_y = 2;
+	float pos_z = 3;	// 지형 높이. 서버 권위. 클라가 보낸 값은 힌트로만 쓴다.
+}
+
+message SyncObject
+{
+	int64 object_id = 1;
+	int32 object_type = 2;
+	int32 object_state = 3;
+	int32 hp = 4;
+	int32 max_hp = 5;
+
+	SyncPosition position = 6;
+
+	int32 move_speed = 7;
+}
+
+message SCSyncNotification
+{
+	//SyncObject player = 1;
+	repeated SyncObject objects = 2;
+}
+
+// 공격 한 번이 지나가는 단계. 서버가 전부 굴리고 클라이언트는 받아서 그리기만 한다.
+//
+// CANCEL 이 있는 이유: 시전 도중에 타겟이 죽거나 사거리를 벗어나면 공격이 끊긴다.
+// 그때 알려 주지 않으면 클라이언트의 준비 동작이 멈추지 않는다.
+enum AttackPhase {
+	ATTACK_PHASE_NONE = 0;
+	ATTACK_PHASE_CAST = 1;		// 시전 시작. cast_time_ms 뒤에 FIRE 가 온다
+	ATTACK_PHASE_FIRE = 2;		// 발사 / 휘두름
+	ATTACK_PHASE_HIT = 3;		// 명중. damage 와 맞은 뒤의 HP 가 실린다
+	ATTACK_PHASE_CANCEL = 4;	// 시전이 끊겼다
+}
+
+// 서버가 타겟을 놓은 사유 (SC_TARGET_LOST_NOTIFICATION).
+enum TargetLostReason {
+	TARGET_LOST_REASON_NONE = 0;
+	TARGET_LOST_REASON_DEAD = 1;			// 대상이 죽었다. 처치 판정은 HP 와 퇴장 알림으로 한다
+	TARGET_LOST_REASON_LEFT_FIELD = 2;		// 대상이 필드를 나갔다
+	TARGET_LOST_REASON_OUT_OF_SIGHT = 3;	// 대상이 시야(주변 9칸) 밖으로 나갔다
+	TARGET_LOST_REASON_UNREACHABLE = 4;		// 대상까지 가는 경로가 없다
+}
+
+message SCTargetLostNotification {
+	int64 object_id = 1;				// 타겟을 잃은 유저 객체
+	int64 target_id = 2;				// 놓은 타겟
+	TargetLostReason reason = 3;
+}
+
+message SCAttackNotification {
+	SyncObject attacker = 1;
+	SyncObject target = 2;
+	int32 damage = 3;			// HIT 일 때만 채운다
+	AttackPhase phase = 4;
+	int32 cast_time_ms = 5;		// CAST 일 때만 채운다
+}
+
+////////////////////////////////////////////////////////////////
+// 세션
+message InternalConnectNotification {
+
+}
+
+message InternalDisconnectNotification {
+}
+
+message CSLoginRequest
+{
+	int64 user_id = 1;
+	bytes session_key = 2;
+}
+
+message SCLoginResponse
+{
+	ErrorCode error_code = 1;
+}
+
+message CSLogoutRequest
+{
+}
+
+message SCLogoutResponse
+{
+	ErrorCode error_code = 1;
+}
+
+////////////////////////////////////////////////////////////////
+// 필드
+message CSFieldEnterRequest {
+	int32 zone_id = 1;
+	SyncPosition position = 2;
+}
+
+message SCFieldEnterResponse {
+	ErrorCode error_code = 1;
+	repeated SyncObject objects = 2;	
+	SyncObject player = 3;	
+}
+
+message SCFieldEnterNotification {
+	repeated SyncObject join_object = 1;			// 타 오프젝트
+	bool isFieldEnter = 2; 
+}
+
+message CSFieldLeaveRequest {
+}
+
+message SCFieldLeaveResponse {
+	ErrorCode error_code = 1;
+}
+
+message SCFieldLeaveNotification {
+
+	repeated int64 objectIdxs = 1;		// 주변에서 사라진 오프젝트
+	bool isFieldLeave = 2; 
+}
+
+message SCFieldJoinNotification {
+	int64 user_id = 1;
+	repeated SyncObject objects = 2;	// 주변에 생성된 오브젝트
+}
+
+////////////////////////////////////////////////////////////////
+// 이동
+
+message CSMoveRequest {
+	SyncPosition target = 1;
+}
+
+message SCMoveResponse {
+	ErrorCode error_code = 1;
+}
+
+message CSMovingRequest {
+	SyncPosition position = 1;
+}
+
+message SCMovingResponse {
+	ErrorCode error_code = 1;
+	SyncPosition position = 2;
+}
+
+message CSStopRequest {
+	SyncPosition position = 1;
+}
+
+message SCStopResponse {
+	ErrorCode error_code = 1;
+}
+
+////////////////////////////////////////////////////////////////
+// 전투
+
+// 타겟 지정. **이 패킷에 "공격"이라는 뜻은 없다** — 언제 때릴지는 서버가 정한다.
+message CSSetTargetRequest {
+	int64 target_id = 1;
+}
+
+message SCSetTargetResponse {
+	ErrorCode error_code = 1;
+}
+
+// 타겟 해제. 지금 시전 중이면 그것도 같이 끊긴다.
+message CSClearTargetRequest
+{
+}
+
+message SCClearTargetResponse
+{
+	ErrorCode error_code = 1;
+}
+
+message CSReviveRequest
+{
+}
+
+message SCReviveResponse
+{
+	ErrorCode error_code = 1;
+}
+
+////////////////////////////////////////////////////////////////
+// 캐릭터 (auth.md 5장)
+//
+// character_id 는 DB 의 **영구** 번호다. 동기화 패킷의 object_id(순번)와 다른 값이고
+// 섞으면 재시작 뒤에 엉뚱한 캐릭터를 저장한다 (db-access.md 4-3).
+
+message CharacterInfo {
+	int64 character_id = 1;
+	string name = 2;
+	int32 level = 3;
+	int64 exp = 4;
+	int32 hp = 5;
+	int32 max_hp = 6;
+	int64 gold = 7;
+	SyncPosition position = 8;		// 마지막 위치. 월드 진입이 여기서 시작된다 (5-5)
+}
+
+message CSCharacterListRequest {
+}
+
+message SCCharacterListResponse {
+	ErrorCode error_code = 1;
+	repeated CharacterInfo characters = 2;
+	int32 max_count = 3;			// 만들 수 있는 최대 개수. 클라가 "더 만들 수 있나"를 판단한다
+}
+
+message CSCharacterCreateRequest {
+	string name = 1;
+}
+
+message SCCharacterCreateResponse {
+	ErrorCode error_code = 1;
+	CharacterInfo character = 2;
+}
+
+message CSCharacterSelectRequest {
+	int64 character_id = 1;
+}
+
+message SCCharacterSelectResponse {
+	ErrorCode error_code = 1;
+	CharacterInfo character = 2;
+	int32 inventory_count = 3;		// 같이 읽은 인벤 칸 수 (D6). 내용은 인벤 패킷이 생기면 따로 준다
+}
+
+////////////////////////////////////////////////////////////////
+// 몬스터 처치 보상 (item-gacha.md 5-8)
+//
+// 유저가 몬스터를 죽이면 서버가 경험치·처치 수를 올리고 아이템을 하나 가방에 넣은 뒤 이 알림을 보낸다.
+// 값은 전부 **서버가 정한 결과**다. 클라는 표시만 한다. DB 저장은 3분 주기·퇴장 시 (db-access.md 8장).
+
+message KillRewardItem {
+	int32 item_id = 1;				// items.json 의 id
+	int32 count = 2;
+	int32 slot = 3;					// 들어간 가방 칸
+}
+
+message SCKillRewardNotification {
+	int64 killer_object_id = 1;
+	int64 monster_object_id = 2;
+	int64 exp_gained = 3;
+	int64 exp = 4;					// 현재 레벨 안에서 모은 경험치 (보상 뒤)
+	int32 level = 5;
+	bool level_up = 6;
+	int64 kill_count = 7;			// 누적 처치 수
+	repeated KillRewardItem items = 8;
+	bool inventory_full = 9;		// 가방이 꽉 차서 못 넣은 아이템이 있었다
+}
+
+////////////////////////////////////////////////////////////////
+// 자동 사냥 (behavior-tree.md 9-3)
+
+// 켜면 서버가 유저 객체를 몬스터처럼 굴린다 — 반경 10 배회, 시야 안 몬스터를 타겟, 추격·공격.
+// 클라가 이동·타겟 패킷을 보내면 그게 우선이다(명령 가지). 필드에 있을 때만 켤 수 있다.
+message CSAutoPlayRequest {
+	bool enabled = 1;
+}
+
+message SCAutoPlayResponse {
+	ErrorCode error_code = 1;
+	bool enabled = 2;		// 실제로 적용된 값
+}
+
+////////////////////////////////////////////////////////////////
+// 출석 체크
+
+message CSAttendanceCheckRequest
+{
+}
+
+message SCAttendanceCheckResponse
+{
+	ErrorCode error_code = 1;
+	bool is_new_attendance = 2;
+	repeated int32 attended_days = 3;
+}
+
+message CSAttendanceGetRequest
+{
+}
+
+message SCAttendanceGetResponse
+{
+	ErrorCode error_code = 1;
+	repeated int32 attended_days = 2;
+}

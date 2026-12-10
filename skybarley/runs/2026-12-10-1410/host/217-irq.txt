@@ -1,0 +1,3200 @@
+@@ 2026-12-10T05:10:13Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15614   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        383  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31089  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3795100          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     597519          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3700859  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     584667  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4831933    4841741   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        441        500   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106367     103693   Rescheduling interrupts
+CAL:    3165149    3201981   Function call interrupts
+TLB:       5972       5815   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     652567     709441
+      NET_TX:          1          0
+      NET_RX:    3467764    3485479
+       BLOCK:          0      31040
+    IRQ_POLL:          0          0
+     TASKLET:        459        470
+       SCHED:    1367515    1382436
+     HRTIMER:          0          0
+         RCU:     862053     861172
+@@ 2026-12-10T05:10:23Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15712   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        383  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31094  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3796150          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     597878          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3701664  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     585073  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4834326    4844000   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        441        501   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106379     103719   Rescheduling interrupts
+CAL:    3166801    3203374   Function call interrupts
+TLB:       5972       5815   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     652837     709795
+      NET_TX:          1          0
+      NET_RX:    3468771    3486357
+       BLOCK:          0      31045
+    IRQ_POLL:          0          0
+     TASKLET:        459        470
+       SCHED:    1368201    1383131
+     HRTIMER:          0          0
+         RCU:     862452     861787
+@@ 2026-12-10T05:10:33Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15712   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        383  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31098  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3797236          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     598265          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3702466  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     585460  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4836629    4846530   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        441        501   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106407     103744   Rescheduling interrupts
+CAL:    3168625    3204654   Function call interrupts
+TLB:       5972       5815   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     653150     710117
+      NET_TX:          1          0
+      NET_RX:    3469830    3487235
+       BLOCK:          0      31049
+    IRQ_POLL:          0          0
+     TASKLET:        460        470
+       SCHED:    1368907    1383810
+     HRTIMER:          0          0
+         RCU:     862915     862264
+@@ 2026-12-10T05:10:43Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15712   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        383  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31124  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3798378          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     598661          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3703268  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     585802  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4838731    4848784   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        441        501   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106413     103770   Rescheduling interrupts
+CAL:    3170238    3206140   Function call interrupts
+TLB:       5972       5815   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     653451     710432
+      NET_TX:          1          0
+      NET_RX:    3470973    3488080
+       BLOCK:          0      31075
+    IRQ_POLL:          0          0
+     TASKLET:        460        470
+       SCHED:    1369629    1384452
+     HRTIMER:          0          0
+         RCU:     863294     862603
+@@ 2026-12-10T05:10:53Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15712   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        383  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31129  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3799455          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     599069          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3704075  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     586145  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4841263    4851197   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        441        501   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106437     103806   Rescheduling interrupts
+CAL:    3171593    3207864   Function call interrupts
+TLB:       5972       5819   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     653734     710804
+      NET_TX:          1          0
+      NET_RX:    3472052    3488884
+       BLOCK:          0      31080
+    IRQ_POLL:          0          0
+     TASKLET:        460        470
+       SCHED:    1370351    1385165
+     HRTIMER:          0          0
+         RCU:     863728     863175
+@@ 2026-12-10T05:11:03Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15712   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        383  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31131  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3800595          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     599434          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3704891  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     586537  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4843922    4853451   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        442        501   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106467     103856   Rescheduling interrupts
+CAL:    3172904    3209623   Function call interrupts
+TLB:       5972       5819   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     654016     711140
+      NET_TX:          1          0
+      NET_RX:    3473164    3489736
+       BLOCK:          0      31082
+    IRQ_POLL:          0          0
+     TASKLET:        460        470
+       SCHED:    1371061    1385859
+     HRTIMER:          0          0
+         RCU:     864149     863735
+@@ 2026-12-10T05:11:13Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15712   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        384  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31143  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801424          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     599673          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705503  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     586878  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4846134    4855888   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        442        502   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106491     103882   Rescheduling interrupts
+CAL:    3174647    3211024   Function call interrupts
+TLB:       5972       5820   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     654296     711471
+      NET_TX:          1          0
+      NET_RX:    3473976    3490432
+       BLOCK:          0      31093
+    IRQ_POLL:          0          0
+     TASKLET:        460        472
+       SCHED:    1371717    1386528
+     HRTIMER:          0          0
+         RCU:     864532     864134
+@@ 2026-12-10T05:11:23Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15712   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        384  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31145  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801456          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     599706          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705540  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     586907  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4848623    4858007   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        442        502   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106509     103907   Rescheduling interrupts
+CAL:    3176006    3212504   Function call interrupts
+TLB:       5973       5820   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     654592     711760
+      NET_TX:          1          0
+      NET_RX:    3474032    3490488
+       BLOCK:          0      31095
+    IRQ_POLL:          0          0
+     TASKLET:        460        472
+       SCHED:    1372353    1387115
+     HRTIMER:          0          0
+         RCU:     864951     864651
+@@ 2026-12-10T05:11:33Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15712   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        384  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31148  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801466          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     599729          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705571  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     586929  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4851341    4860586   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        442        502   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106533     103943   Rescheduling interrupts
+CAL:    3177364    3213949   Function call interrupts
+TLB:       5973       5820   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     654866     712087
+      NET_TX:          1          0
+      NET_RX:    3474061    3490535
+       BLOCK:          0      31098
+    IRQ_POLL:          0          0
+     TASKLET:        460        472
+       SCHED:    1372948    1387760
+     HRTIMER:          0          0
+         RCU:     865423     865094
+@@ 2026-12-10T05:11:43Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15712   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        384  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31152  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801495          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     599758          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705587  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     586949  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4853578    4862966   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        446        503   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106560     103964   Rescheduling interrupts
+CAL:    3178580    3215490   Function call interrupts
+TLB:       5975       5820   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     655116     712406
+      NET_TX:          1          0
+      NET_RX:    3474114    3490569
+       BLOCK:          0      31102
+    IRQ_POLL:          0          0
+     TASKLET:        461        472
+       SCHED:    1373489    1388386
+     HRTIMER:          0          0
+         RCU:     865777     865477
+@@ 2026-12-10T05:11:53Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15712   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        384  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31158  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801536          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     599803          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705618  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     586972  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4855908    4865538   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        446        503   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106590     104006   Rescheduling interrupts
+CAL:    3179947    3217005   Function call interrupts
+TLB:       5994       5836   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     655397     712735
+      NET_TX:          1          0
+      NET_RX:    3474187    3490616
+       BLOCK:          0      31108
+    IRQ_POLL:          0          0
+     TASKLET:        461        472
+       SCHED:    1374094    1388992
+     HRTIMER:          0          0
+         RCU:     866330     865958
+@@ 2026-12-10T05:12:03Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15712   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        384  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31159  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801571          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     599847          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705663  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587004  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4858386    4868275   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        447        503   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106628     104031   Rescheduling interrupts
+CAL:    3181424    3218400   Function call interrupts
+TLB:       5995       5836   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     655733     713003
+      NET_TX:          1          0
+      NET_RX:    3474258    3490684
+       BLOCK:          0      31109
+    IRQ_POLL:          0          0
+     TASKLET:        461        472
+       SCHED:    1374753    1389571
+     HRTIMER:          0          0
+         RCU:     866913     866380
+@@ 2026-12-10T05:12:13Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15712   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        385  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31159  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801612          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     599892          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705701  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587035  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4860849    4870681   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        447        503   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106644     104065   Rescheduling interrupts
+CAL:    3182873    3219765   Function call interrupts
+TLB:       5995       5842   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     656038     713266
+      NET_TX:          1          0
+      NET_RX:    3474335    3490746
+       BLOCK:          0      31109
+    IRQ_POLL:          0          0
+     TASKLET:        461        473
+       SCHED:    1375357    1390128
+     HRTIMER:          0          0
+         RCU:     867251     866749
+@@ 2026-12-10T05:12:23Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15724   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        385  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31169  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801649          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     599926          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705734  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587063  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4863697    4873104   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        447        503   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106670     104101   Rescheduling interrupts
+CAL:    3184244    3221220   Function call interrupts
+TLB:       5995       5844   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     656321     713577
+      NET_TX:          1          0
+      NET_RX:    3474398    3490798
+       BLOCK:          0      31119
+    IRQ_POLL:          0          0
+     TASKLET:        461        473
+       SCHED:    1375976    1390727
+     HRTIMER:          0          0
+         RCU:     867714     867270
+@@ 2026-12-10T05:12:33Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15724   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        385  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31172  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801673          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     599954          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705749  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587077  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4866223    4875461   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        447        503   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106698     104142   Rescheduling interrupts
+CAL:    3185721    3222612   Function call interrupts
+TLB:       5995       5845   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     656641     713853
+      NET_TX:          1          0
+      NET_RX:    3474443    3490828
+       BLOCK:          0      31122
+    IRQ_POLL:          0          0
+     TASKLET:        461        473
+       SCHED:    1376607    1391312
+     HRTIMER:          0          0
+         RCU:     868118     867770
+@@ 2026-12-10T05:12:43Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15724   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        385  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31257  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801686          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     599980          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705780  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587097  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4868610    4877842   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        448        504   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106718     104172   Rescheduling interrupts
+CAL:    3187152    3224108   Function call interrupts
+TLB:       5995       5846   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     656910     714169
+      NET_TX:          1          0
+      NET_RX:    3474475    3490872
+       BLOCK:          0      31207
+    IRQ_POLL:          0          0
+     TASKLET:        461        474
+       SCHED:    1377183    1391910
+     HRTIMER:          0          0
+         RCU:     868532     868184
+@@ 2026-12-10T05:12:53Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15724   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        385  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31261  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801724          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600016          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705812  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587125  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4870980    4880318   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        448        505   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106754     104201   Rescheduling interrupts
+CAL:    3188638    3225477   Function call interrupts
+TLB:       5995       5846   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     657180     714464
+      NET_TX:          1          0
+      NET_RX:    3474537    3490926
+       BLOCK:          0      31211
+    IRQ_POLL:          0          0
+     TASKLET:        461        474
+       SCHED:    1377810    1392540
+     HRTIMER:          0          0
+         RCU:     869104     868610
+@@ 2026-12-10T05:13:03Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15724   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        385  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31262  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801783          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600069          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705857  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587163  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4873676    4882654   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        448        505   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106791     104233   Rescheduling interrupts
+CAL:    3190118    3226830   Function call interrupts
+TLB:       5996       5846   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     657528     714694
+      NET_TX:          1          0
+      NET_RX:    3474626    3491001
+       BLOCK:          0      31212
+    IRQ_POLL:          0          0
+     TASKLET:        461        474
+       SCHED:    1378481    1393101
+     HRTIMER:          0          0
+         RCU:     869555     869108
+@@ 2026-12-10T05:13:13Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15724   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        386  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31263  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801812          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600102          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705903  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587202  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4875914    4884958   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        449        505   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106819     104253   Rescheduling interrupts
+CAL:    3191511    3228223   Function call interrupts
+TLB:       5996       5846   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     657779     715011
+      NET_TX:          1          0
+      NET_RX:    3474684    3491072
+       BLOCK:          0      31213
+    IRQ_POLL:          0          0
+     TASKLET:        461        474
+       SCHED:    1379064    1393698
+     HRTIMER:          0          0
+         RCU:     869923     869457
+@@ 2026-12-10T05:13:23Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15724   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        386  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31277  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801846          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600139          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705940  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587231  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4878594    4887533   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        450        505   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106843     104293   Rescheduling interrupts
+CAL:    3192891    3229629   Function call interrupts
+TLB:       5996       5850   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     658072     715308
+      NET_TX:          1          0
+      NET_RX:    3474746    3491128
+       BLOCK:          0      31227
+    IRQ_POLL:          0          0
+     TASKLET:        461        474
+       SCHED:    1379696    1394274
+     HRTIMER:          0          0
+         RCU:     870383     869990
+@@ 2026-12-10T05:13:33Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15724   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        386  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31279  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801861          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600155          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705963  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587256  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4880781    4890037   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        450        505   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106897     104326   Rescheduling interrupts
+CAL:    3194345    3230961   Function call interrupts
+TLB:       5997       5850   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     658343     715625
+      NET_TX:          1          0
+      NET_RX:    3474775    3491168
+       BLOCK:          0      31229
+    IRQ_POLL:          0          0
+     TASKLET:        462        474
+       SCHED:    1380260    1394900
+     HRTIMER:          0          0
+         RCU:     870857     870516
+@@ 2026-12-10T05:13:43Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15724   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        386  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31279  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801884          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600184          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3705982  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587271  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4883044    4892641   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        450        505   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106920     104350   Rescheduling interrupts
+CAL:    3195772    3232302   Function call interrupts
+TLB:       5997       5850   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     658582     715925
+      NET_TX:          1          0
+      NET_RX:    3474820    3491199
+       BLOCK:          0      31229
+    IRQ_POLL:          0          0
+     TASKLET:        462        474
+       SCHED:    1380821    1395526
+     HRTIMER:          0          0
+         RCU:     871210     870890
+@@ 2026-12-10T05:13:53Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15736   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        386  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31301  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801920          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600230          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706036  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587309  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4885817    4895404   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        451        507   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106959     104422   Rescheduling interrupts
+CAL:    3197423    3233870   Function call interrupts
+TLB:       6029       5858   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     658979     716201
+      NET_TX:          1          0
+      NET_RX:    3474883    3491284
+       BLOCK:          0      31251
+    IRQ_POLL:          0          0
+     TASKLET:        463        474
+       SCHED:    1381539    1396187
+     HRTIMER:          0          0
+         RCU:     871835     871813
+@@ 2026-12-10T05:14:03Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15736   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        386  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31305  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801951          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600264          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706098  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587360  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4888195    4898015   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        451        507   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     106980     104454   Rescheduling interrupts
+CAL:    3198903    3235273   Function call interrupts
+TLB:       6029       5858   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     659273     716510
+      NET_TX:          1          0
+      NET_RX:    3474942    3491376
+       BLOCK:          0      31255
+    IRQ_POLL:          0          0
+     TASKLET:        463        474
+       SCHED:    1382193    1396764
+     HRTIMER:          0          0
+         RCU:     872277     872305
+@@ 2026-12-10T05:14:13Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15748   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        387  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31338  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3801990          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600307          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706153  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587406  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4890734    4900429   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        452        507   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107017     104496   Rescheduling interrupts
+CAL:    3200557    3236754   Function call interrupts
+TLB:       6029       5858   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     659622     716821
+      NET_TX:          1          0
+      NET_RX:    3475016    3491467
+       BLOCK:          0      31288
+    IRQ_POLL:          0          0
+     TASKLET:        464        474
+       SCHED:    1382871    1397422
+     HRTIMER:          0          0
+         RCU:     872854     873009
+@@ 2026-12-10T05:14:23Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15761   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        387  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31368  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802037          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600339          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706196  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587457  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4893515    4902920   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        453        508   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107061     104544   Rescheduling interrupts
+CAL:    3201989    3238482   Function call interrupts
+TLB:       6030       5858   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         63         63   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     660011     717108
+      NET_TX:          1          0
+      NET_RX:    3475091    3491549
+       BLOCK:          0      31318
+    IRQ_POLL:          0          0
+     TASKLET:        464        474
+       SCHED:    1383612    1398036
+     HRTIMER:          0          0
+         RCU:     873539     873721
+@@ 2026-12-10T05:14:33Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15761   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        387  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31388  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802056          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600359          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706216  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587480  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4895763    4905264   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        453        508   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107086     104567   Rescheduling interrupts
+CAL:    3203461    3239811   Function call interrupts
+TLB:       6031       5858   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     660274     717457
+      NET_TX:          1          0
+      NET_RX:    3475125    3491587
+       BLOCK:          0      31338
+    IRQ_POLL:          0          0
+     TASKLET:        464        474
+       SCHED:    1384182    1398695
+     HRTIMER:          0          0
+         RCU:     873976     874204
+@@ 2026-12-10T05:14:43Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15773   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        387  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31415  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802094          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600392          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706256  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587524  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4898421    4907827   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        455        509   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107148     104622   Rescheduling interrupts
+CAL:    3205043    3241290   Function call interrupts
+TLB:       6031       5860   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     660563     717791
+      NET_TX:          1          0
+      NET_RX:    3475193    3491661
+       BLOCK:          0      31365
+    IRQ_POLL:          0          0
+     TASKLET:        465        474
+       SCHED:    1384797    1399353
+     HRTIMER:          0          0
+         RCU:     874621     874775
+@@ 2026-12-10T05:14:53Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15773   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        387  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31430  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802135          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600434          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706304  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587568  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4900939    4910471   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        458        509   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107200     104674   Rescheduling interrupts
+CAL:    3206702    3242674   Function call interrupts
+TLB:       6031       5860   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     660882     718122
+      NET_TX:          1          0
+      NET_RX:    3475268    3491740
+       BLOCK:          0      31380
+    IRQ_POLL:          0          0
+     TASKLET:        465        475
+       SCHED:    1385473    1399988
+     HRTIMER:          0          0
+         RCU:     875164     875325
+@@ 2026-12-10T05:15:03Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15785   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        387  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31444  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802180          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600467          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706344  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587615  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4903435    4913453   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        459        509   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107252     104717   Rescheduling interrupts
+CAL:    3208104    3244284   Function call interrupts
+TLB:       6033       5867   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     661176     718476
+      NET_TX:          1          0
+      NET_RX:    3475337    3491817
+       BLOCK:          0      31394
+    IRQ_POLL:          0          0
+     TASKLET:        466        475
+       SCHED:    1386100    1400695
+     HRTIMER:          0          0
+         RCU:     875723     876051
+@@ 2026-12-10T05:15:13Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15797   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        388  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31471  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802224          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600506          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706395  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587667  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4905931    4915868   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        465        510   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107303     104760   Rescheduling interrupts
+CAL:    3209643    3245823   Function call interrupts
+TLB:       6035       5868   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     661539     718785
+      NET_TX:          1          0
+      NET_RX:    3475415    3491905
+       BLOCK:          0      31421
+    IRQ_POLL:          0          0
+     TASKLET:        466        475
+       SCHED:    1386826    1401330
+     HRTIMER:          0          0
+         RCU:     876313     876734
+@@ 2026-12-10T05:15:23Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15818   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        388  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31480  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802257          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600536          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706437  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587705  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4908403    4918379   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        465        510   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107338     104788   Rescheduling interrupts
+CAL:    3210960    3247230   Function call interrupts
+TLB:       6037       5868   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     661805     719152
+      NET_TX:          1          0
+      NET_RX:    3475466    3491971
+       BLOCK:          0      31430
+    IRQ_POLL:          0          0
+     TASKLET:        466        475
+       SCHED:    1387433    1402000
+     HRTIMER:          0          0
+         RCU:     876833     877265
+@@ 2026-12-10T05:15:33Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15830   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        388  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31504  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802286          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600565          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706467  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587739  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4911461    4920776   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        465        512   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107391     104859   Rescheduling interrupts
+CAL:    3212560    3248816   Function call interrupts
+TLB:       6037       5869   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     662175     719460
+      NET_TX:          1          0
+      NET_RX:    3475523    3492026
+       BLOCK:          0      31454
+    IRQ_POLL:          0          0
+     TASKLET:        467        475
+       SCHED:    1388178    1402614
+     HRTIMER:          0          0
+         RCU:     877533     878043
+@@ 2026-12-10T05:15:43Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15842   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        388  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31532  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802320          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600598          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706495  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587773  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4913913    4923079   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        467        512   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107446     104903   Rescheduling interrupts
+CAL:    3214076    3250352   Function call interrupts
+TLB:       6037       5869   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     662450     719819
+      NET_TX:          1          0
+      NET_RX:    3475585    3492082
+       BLOCK:          0      31482
+    IRQ_POLL:          0          0
+     TASKLET:        467        475
+       SCHED:    1388810    1403250
+     HRTIMER:          0          0
+         RCU:     878100     878662
+@@ 2026-12-10T05:15:53Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15842   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        388  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31540  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802357          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600641          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706535  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587801  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4916468    4925550   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        467        512   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107479     104933   Rescheduling interrupts
+CAL:    3215474    3251852   Function call interrupts
+TLB:       6041       5884   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     662741     720161
+      NET_TX:          1          0
+      NET_RX:    3475655    3492144
+       BLOCK:          0      31490
+    IRQ_POLL:          0          0
+     TASKLET:        467        475
+       SCHED:    1389435    1403891
+     HRTIMER:          0          0
+         RCU:     878549     879250
+@@ 2026-12-10T05:16:03Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15854   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        388  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31570  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802397          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600694          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706623  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587853  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4919287    4927938   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        468        513   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107527     104974   Rescheduling interrupts
+CAL:    3217047    3253452   Function call interrupts
+TLB:       6052       5884   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     663137     720456
+      NET_TX:          1          0
+      NET_RX:    3475732    3492260
+       BLOCK:          0      31520
+    IRQ_POLL:          0          0
+     TASKLET:        468        475
+       SCHED:    1390165    1404524
+     HRTIMER:          0          0
+         RCU:     879237     880006
+@@ 2026-12-10T05:16:13Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15866   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        389  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31600  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802459          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600741          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706651  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587893  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4921561    4930402   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        468        514   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107575     105019   Rescheduling interrupts
+CAL:    3218614    3255019   Function call interrupts
+TLB:       6052       5884   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     663412     720824
+      NET_TX:          1          0
+      NET_RX:    3475835    3492318
+       BLOCK:          0      31550
+    IRQ_POLL:          0          0
+     TASKLET:        468        475
+       SCHED:    1390812    1405174
+     HRTIMER:          0          0
+         RCU:     879852     880568
+@@ 2026-12-10T05:16:23Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15866   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        389  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31603  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802499          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600778          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706688  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587934  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4923902    4932786   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        468        514   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107594     105054   Rescheduling interrupts
+CAL:    3219788    3256664   Function call interrupts
+TLB:       6052       5884   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     663636     721208
+      NET_TX:          1          0
+      NET_RX:    3475901    3492389
+       BLOCK:          0      31553
+    IRQ_POLL:          0          0
+     TASKLET:        468        475
+       SCHED:    1391372    1405831
+     HRTIMER:          0          0
+         RCU:     880367     881001
+@@ 2026-12-10T05:16:33Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15879   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        389  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31628  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802534          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600817          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706710  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587958  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4926514    4935236   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        468        516   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107650     105116   Rescheduling interrupts
+CAL:    3221388    3258183   Function call interrupts
+TLB:       6053       5889   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     663987     721516
+      NET_TX:          1          0
+      NET_RX:    3475971    3492432
+       BLOCK:          0      31578
+    IRQ_POLL:          0          0
+     TASKLET:        468        476
+       SCHED:    1392092    1406448
+     HRTIMER:          0          0
+         RCU:     881032     881748
+@@ 2026-12-10T05:16:43Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15879   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        389  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31635  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802567          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600849          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706727  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     587981  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4928880    4937729   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        468        516   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107694     105142   Rescheduling interrupts
+CAL:    3222730    3259682   Function call interrupts
+TLB:       6053       5889   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     664179     721890
+      NET_TX:          1          0
+      NET_RX:    3476028    3492469
+       BLOCK:          0      31585
+    IRQ_POLL:          0          0
+     TASKLET:        468        476
+       SCHED:    1392618    1407093
+     HRTIMER:          0          0
+         RCU:     881404     882085
+@@ 2026-12-10T05:16:53Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15891   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        389  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31660  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802597          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600892          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706790  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588027  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4931785    4940532   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        470        516   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107758     105215   Rescheduling interrupts
+CAL:    3224269    3261335   Function call interrupts
+TLB:       6054       5891   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     664510     722266
+      NET_TX:          1          0
+      NET_RX:    3476096    3492564
+       BLOCK:          0      31610
+    IRQ_POLL:          0          0
+     TASKLET:        469        476
+       SCHED:    1393277    1407822
+     HRTIMER:          0          0
+         RCU:     882329     882702
+@@ 2026-12-10T05:17:03Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15903   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        389  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31684  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802633          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600931          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706847  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588080  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4934861    4943144   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        473        516   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107821     105270   Rescheduling interrupts
+CAL:    3225848    3263014   Function call interrupts
+TLB:       6055       5892   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     664881     722569
+      NET_TX:          1          0
+      NET_RX:    3476167    3492668
+       BLOCK:          0      31634
+    IRQ_POLL:          0          0
+     TASKLET:        469        476
+       SCHED:    1393995    1408460
+     HRTIMER:          0          0
+         RCU:     883072     883488
+@@ 2026-12-10T05:17:13Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15903   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        389  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31687  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802672          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     600966          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706894  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588120  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4937175    4945478   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        473        516   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107839     105296   Rescheduling interrupts
+CAL:    3227310    3264371   Function call interrupts
+TLB:       6060       5892   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     665213     722834
+      NET_TX:          1          0
+      NET_RX:    3476237    3492742
+       BLOCK:          0      31637
+    IRQ_POLL:          0          0
+     TASKLET:        469        476
+       SCHED:    1394650    1409005
+     HRTIMER:          0          0
+         RCU:     883448     883858
+@@ 2026-12-10T05:17:23Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15941   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        390  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31713  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802718          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601005          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706950  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588176  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4939869    4947993   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        473        517   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107904     105359   Rescheduling interrupts
+CAL:    3228787    3266050   Function call interrupts
+TLB:       6060       5893   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     665577     723155
+      NET_TX:          1          0
+      NET_RX:    3476310    3492840
+       BLOCK:          0      31663
+    IRQ_POLL:          0          0
+     TASKLET:        470        476
+       SCHED:    1395379    1409666
+     HRTIMER:          0          0
+         RCU:     884174     884642
+@@ 2026-12-10T05:17:33Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15953   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        390  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31738  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802733          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601033          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706987  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588207  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4942591    4950644   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        478        518   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107960     105416   Rescheduling interrupts
+CAL:    3230340    3267595   Function call interrupts
+TLB:       6060       5893   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     665961     723431
+      NET_TX:          1          0
+      NET_RX:    3476350    3492902
+       BLOCK:          0      31688
+    IRQ_POLL:          0          0
+     TASKLET:        470        477
+       SCHED:    1396091    1410268
+     HRTIMER:          0          0
+         RCU:     884786     885413
+@@ 2026-12-10T05:17:43Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15953   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        390  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31746  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802775          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601067          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3706999  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588229  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4945005    4953067   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        478        518   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     107981     105443   Rescheduling interrupts
+CAL:    3231764    3269014   Function call interrupts
+TLB:       6061       5893   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     666248     723718
+      NET_TX:          1          0
+      NET_RX:    3476415    3492931
+       BLOCK:          0      31696
+    IRQ_POLL:          0          0
+     TASKLET:        470        477
+       SCHED:    1396666    1410902
+     HRTIMER:          0          0
+         RCU:     885113     885816
+@@ 2026-12-10T05:17:53Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15965   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        390  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31779  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802832          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601117          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707034  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588265  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4947584    4955762   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        479        519   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108048     105498   Rescheduling interrupts
+CAL:    3233177    3270794   Function call interrupts
+TLB:       6061       5895   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     666574     724080
+      NET_TX:          1          0
+      NET_RX:    3476510    3492994
+       BLOCK:          0      31729
+    IRQ_POLL:          0          0
+     TASKLET:        470        477
+       SCHED:    1397351    1411596
+     HRTIMER:          0          0
+         RCU:     885934     886478
+@@ 2026-12-10T05:18:03Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15977   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        390  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31800  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802887          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601162          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707070  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588311  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4949834    4958688   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        483        520   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108113     105551   Rescheduling interrupts
+CAL:    3234954    3272320   Function call interrupts
+TLB:       6188       5910   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     666875     724429
+      NET_TX:          1          0
+      NET_RX:    3476601    3493065
+       BLOCK:          0      31750
+    IRQ_POLL:          0          0
+     TASKLET:        471        478
+       SCHED:    1398000    1412274
+     HRTIMER:          0          0
+         RCU:     886671     887176
+@@ 2026-12-10T05:18:13Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15977   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        390  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31815  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802931          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601202          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707108  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588347  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4952251    4960994   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        483        521   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108128     105580   Rescheduling interrupts
+CAL:    3236401    3273700   Function call interrupts
+TLB:       6188       5912   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     667225     724698
+      NET_TX:          1          0
+      NET_RX:    3476680    3493129
+       BLOCK:          0      31765
+    IRQ_POLL:          0          0
+     TASKLET:        471        478
+       SCHED:    1398649    1412872
+     HRTIMER:          0          0
+         RCU:     887019     887564
+@@ 2026-12-10T05:18:23Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15989   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        391  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31842  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802968          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601236          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707158  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588395  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4954859    4963618   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        484        526   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108183     105647   Rescheduling interrupts
+CAL:    3238053    3275155   Function call interrupts
+TLB:       6188       5912   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     667489     725106
+      NET_TX:          1          0
+      NET_RX:    3476743    3493215
+       BLOCK:          0      31792
+    IRQ_POLL:          0          0
+     TASKLET:        471        479
+       SCHED:    1399277    1413595
+     HRTIMER:          0          0
+         RCU:     887683     888350
+@@ 2026-12-10T05:18:33Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      15989   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        391  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31845  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3802986          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601259          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707178  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588415  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4957306    4966087   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        484        526   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108204     105681   Rescheduling interrupts
+CAL:    3239470    3276603   Function call interrupts
+TLB:       6189       5912   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     667750     725440
+      NET_TX:          1          0
+      NET_RX:    3476782    3493251
+       BLOCK:          0      31795
+    IRQ_POLL:          0          0
+     TASKLET:        471        479
+       SCHED:    1399857    1414237
+     HRTIMER:          0          0
+         RCU:     888161     888822
+@@ 2026-12-10T05:18:43Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      16001   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        391  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31876  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3803033          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601307          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707206  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588443  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4959816    4968710   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        485        526   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108266     105739   Rescheduling interrupts
+CAL:    3240899    3278283   Function call interrupts
+TLB:       6189       5912   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     668085     725757
+      NET_TX:          1          0
+      NET_RX:    3476871    3493301
+       BLOCK:          0      31826
+    IRQ_POLL:          0          0
+     TASKLET:        472        479
+       SCHED:    1400531    1414901
+     HRTIMER:          0          0
+         RCU:     888796     889419
+@@ 2026-12-10T05:18:53Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      16013   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        391  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31907  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3803072          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601348          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707251  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588482  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4962245    4971197   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        487        526   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108320     105794   Rescheduling interrupts
+CAL:    3242379    3279917   Function call interrupts
+TLB:       6190       5912   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     668403     726113
+      NET_TX:          1          0
+      NET_RX:    3476944    3493375
+       BLOCK:          0      31857
+    IRQ_POLL:          0          0
+     TASKLET:        472        479
+       SCHED:    1401202    1415615
+     HRTIMER:          0          0
+         RCU:     889609     890152
+@@ 2026-12-10T05:19:03Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      16013   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        391  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31909  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3803134          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601396          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707297  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588522  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4964813    4973785   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        488        526   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108344     105837   Rescheduling interrupts
+CAL:    3243760    3281427   Function call interrupts
+TLB:       6191       5912   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     668665     726454
+      NET_TX:          1          0
+      NET_RX:    3477033    3493446
+       BLOCK:          0      31859
+    IRQ_POLL:          0          0
+     TASKLET:        472        479
+       SCHED:    1401813    1416279
+     HRTIMER:          0          0
+         RCU:     890117     890624
+@@ 2026-12-10T05:19:13Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      16026   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        391  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31940  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3803189          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601438          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707339  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588567  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4967080    4976354   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        489        526   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108390     105886   Rescheduling interrupts
+CAL:    3245358    3283000   Function call interrupts
+TLB:       6191       5913   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     669014     726775
+      NET_TX:          1          0
+      NET_RX:    3477122    3493519
+       BLOCK:          0      31890
+    IRQ_POLL:          0          0
+     TASKLET:        472        479
+       SCHED:    1402449    1416936
+     HRTIMER:          0          0
+         RCU:     890691     891234
+@@ 2026-12-10T05:19:23Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      16038   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        392  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31970  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3803248          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601481          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707368  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588608  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4969583    4978798   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        491        526   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108451     105947   Rescheduling interrupts
+CAL:    3246955    3284496   Function call interrupts
+TLB:       6193       5915   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     669346     727098
+      NET_TX:          1          0
+      NET_RX:    3477211    3493579
+       BLOCK:          0      31920
+    IRQ_POLL:          0          0
+     TASKLET:        473        479
+       SCHED:    1403126    1417585
+     HRTIMER:          0          0
+         RCU:     891359     891979
+@@ 2026-12-10T05:19:33Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      16038   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        392  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31972  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3803262          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601501          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707396  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588632  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4971884    4981063   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        491        526   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108467     105979   Rescheduling interrupts
+CAL:    3248279    3285979   Function call interrupts
+TLB:       6195       5915   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     669634     727392
+      NET_TX:          1          0
+      NET_RX:    3477246    3493616
+       BLOCK:          0      31922
+    IRQ_POLL:          0          0
+     TASKLET:        474        479
+       SCHED:    1403722    1418168
+     HRTIMER:          0          0
+         RCU:     891750     892488
+@@ 2026-12-10T05:19:43Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      16050   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        392  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      31996  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3803294          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601526          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707434  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588678  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4974379    4983587   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        493        527   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108533     106031   Rescheduling interrupts
+CAL:    3249853    3287571   Function call interrupts
+TLB:       6196       5918   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     669956     727709
+      NET_TX:          1          0
+      NET_RX:    3477302    3493689
+       BLOCK:          0      31946
+    IRQ_POLL:          0          0
+     TASKLET:        475        480
+       SCHED:    1404363    1418851
+     HRTIMER:          0          0
+         RCU:     892356     893076
+@@ 2026-12-10T05:19:53Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      16050   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        392  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      32008  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3803331          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601561          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707467  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588711  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4976965    4986420   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        494        527   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108579     106082   Rescheduling interrupts
+CAL:    3251250    3289170   Function call interrupts
+TLB:       6199       5922   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         64         64   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     670250     728040
+      NET_TX:          1          0
+      NET_RX:    3477368    3493746
+       BLOCK:          0      31958
+    IRQ_POLL:          0          0
+     TASKLET:        475        480
+       SCHED:    1405009    1419489
+     HRTIMER:          0          0
+         RCU:     892864     893688
+@@ 2026-12-10T05:20:03Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      16062   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        392  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      32038  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3803369          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601604          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707525  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588759  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4979611    4989173   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        495        529   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108635     106149   Rescheduling interrupts
+CAL:    3252847    3290780   Function call interrupts
+TLB:       6199       5923   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         65         65   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     670621     728366
+      NET_TX:          1          0
+      NET_RX:    3477442    3493837
+       BLOCK:          0      31988
+    IRQ_POLL:          0          0
+     TASKLET:        475        481
+       SCHED:    1405724    1420120
+     HRTIMER:          0          0
+         RCU:     893619     894388
+@@ 2026-12-10T05:20:13Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      16093   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        392  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      32063  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3803409          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601645          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707579  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588811  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4982308    4991824   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        496        531   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108690     106204   Rescheduling interrupts
+CAL:    3254640    3292121   Function call interrupts
+TLB:       6199       5930   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         65         65   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     671039     728644
+      NET_TX:          1          0
+      NET_RX:    3477519    3493929
+       BLOCK:          0      32013
+    IRQ_POLL:          0          0
+     TASKLET:        476        482
+       SCHED:    1406463    1420717
+     HRTIMER:          0          0
+         RCU:     894316     894991
+@@ 2026-12-10T05:20:23Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      16093   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        393  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      32072  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3803451          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601686          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707611  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588837  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4984766    4994055   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        496        531   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108713     106233   Rescheduling interrupts
+CAL:    3255903    3293654   Function call interrupts
+TLB:       6199       5930   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         65         65   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     671324     728969
+      NET_TX:          1          0
+      NET_RX:    3477593    3493976
+       BLOCK:          0      32021
+    IRQ_POLL:          0          0
+     TASKLET:        476        482
+       SCHED:    1407070    1421312
+     HRTIMER:          0          0
+         RCU:     894769     895482
+@@ 2026-12-10T05:20:33Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      16105   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        393  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      32102  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3803491          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601720          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707635  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588868  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4987221    4996548   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        497        532   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108754     106297   Rescheduling interrupts
+CAL:    3257340    3295345   Function call interrupts
+TLB:       6201       5930   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         65         65   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     671665     729304
+      NET_TX:          1          0
+      NET_RX:    3477658    3494026
+       BLOCK:          0      32051
+    IRQ_POLL:          0          0
+     TASKLET:        476        483
+       SCHED:    1407750    1421952
+     HRTIMER:          0          0
+         RCU:     895592     896150
+@@ 2026-12-10T05:20:43Z
+           CPU0       CPU1       
+  0:        163          0   IO-APIC   0-edge      timer
+  1:          0          9   IO-APIC   1-edge      i8042
+  4:          0      16117   IO-APIC   4-edge      ttyS0
+  8:          1          0   IO-APIC   8-edge      rtc0
+  9:          0          0   IO-APIC   9-fasteoi   acpi
+ 12:        152          0   IO-APIC  12-edge      i8042
+ 24:          0          0  PCI-MSIX-0000:00:05.0   0-edge      virtio2-config
+ 25:          0        393  PCI-MSIX-0000:00:05.0   1-edge      virtio2-input
+ 26:          0          0  PCI-MSIX-0000:00:03.0   0-edge      virtio0-config
+ 27:          0          0  PCI-MSIX-0000:00:03.0   1-edge      virtio0-control
+ 28:          0          0  PCI-MSIX-0000:00:03.0   2-edge      virtio0-event
+ 29:          0      32155  PCI-MSIX-0000:00:03.0   3-edge      virtio0-request
+ 30:          0          0  PCI-MSIX-0000:00:04.0   0-edge      virtio1-config
+ 31:    3803535          0  PCI-MSIX-0000:00:04.0   1-edge      virtio1-input.0
+ 32:     601764          1  PCI-MSIX-0000:00:04.0   2-edge      virtio1-output.0
+ 33:          1    3707658  PCI-MSIX-0000:00:04.0   3-edge      virtio1-input.1
+ 34:          0     588893  PCI-MSIX-0000:00:04.0   4-edge      virtio1-output.1
+NMI:          0          0   Non-maskable interrupts
+LOC:    4989776    4999270   Local timer interrupts
+SPU:          0          0   Spurious interrupts
+PMI:          0          0   Performance monitoring interrupts
+IWI:        500        539   IRQ work interrupts
+RTR:          0          0   APIC ICR read retries
+RES:     108827     106394   Rescheduling interrupts
+CAL:    3258959    3296784   Function call interrupts
+TLB:       6208       5930   TLB shootdowns
+TRM:          0          0   Thermal event interrupts
+THR:          0          0   Threshold APIC interrupts
+DFR:          0          0   Deferred Error APIC interrupts
+MCE:          0          0   Machine check exceptions
+MCP:         65         65   Machine check polls
+ERR:          0
+MIS:          0
+PIN:          0          0   Posted-interrupt notification event
+NPI:          0          0   Nested posted-interrupt event
+PIW:          0          0   Posted-interrupt wakeup event
+## softirqs
+                    CPU0       CPU1       
+          HI:          0          0
+       TIMER:     671970     729631
+      NET_TX:          1          0
+      NET_RX:    3477743    3494070
+       BLOCK:          0      32104
+    IRQ_POLL:          0          0
+     TASKLET:        476        484
+       SCHED:    1408404    1422604
+     HRTIMER:          0          0
+         RCU:     896239     896872
