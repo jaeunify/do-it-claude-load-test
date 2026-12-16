@@ -10,11 +10,9 @@
 ## 1. 빌드와 조건
 
 ```sql
--- 서버(host, mode)마다 구간 앞의 마지막 기동. run.md 의 server_builds 로 옮깁니다. 한 장비에 로그인과 게임 서버가 같이 떠 mode 로 나눕니다
-select distinct on (host, mode) host, coalesce(data->>'mode', app) mode, data->>'buildVersion' build, data->>'builtAt' built_at,
-       to_char(ts at time zone 'Asia/Seoul','YYYY-MM-DD HH24:MI:SS') started_kst
-from (select host, app, data, ts from server_log where evt='app.start' and ts < :TO and ts > :TO::timestamptz - interval '60 days') s
-order by host, mode, ts desc;
+-- 구간 앞의 마지막 서버 기동. 두 줄이면 구간 안에서 재시작한 것입니다 (두 번째 질의로 확인)
+select to_char(ts at time zone 'Asia/Seoul','YYYY-MM-DD HH24:MI:SS') kst, data->>'buildVersion' build, data->>'builtAt' built_at, data->>'mode' mode
+from server_log where app='Host' and evt='app.start' and ts < :TO order by ts desc limit 2;
 
 -- 구간 안에서 서버가 다시 떴나 (있으면 프로세스가 죽었던 것입니다. 덤프 분석으로)
 select count(*) restarts from server_log where app='Host' and evt='app.start' and ts between :FROM and :TO;
