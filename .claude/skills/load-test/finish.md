@@ -57,7 +57,8 @@
 
 [genalyzer/record.md](genalyzer/record.md) 4, 6단계를 따릅니다. [report/report.md](report/report.md) 가 이미 쓴 것(결론, 메모)은 다시 쓰지 않습니다.
 
-- `result`: 의도에 답하는 한두 문장입니다. 보고서의 판정 한 줄과 핵심 숫자에서 옮깁니다. 중간에 멈췄으면 그 사실을 첫 문장에 씁니다.
+- 순서는 **이슈를 먼저 적고 `result` 를 나중에** 씁니다. `result` 에 이슈 번호를 붙이려면 이슈가 있어야 하기 때문입니다.
+- `result`: 의도에 답하는 한두 문장입니다. 보고서의 판정 한 줄과 핵심 숫자에서 옮깁니다. 중간에 멈췄으면 그 사실을 첫 문장에 씁니다. 이슈를 말할 때는 "처치 로그 중복(I-1, 69줄 중 30줄)"처럼 아래 이슈에서 받은 번호를 붙입니다([genalyzer/record.md](genalyzer/record.md) 의 "글 표기").
 - `verdict`: 묻지 않고 [genalyzer/record.md](genalyzer/record.md) 4단계의 규칙대로 Claude 가 정해 적습니다.
 - 이슈: 보고서 문제 표의 줄마다 `list_issues` 에서 같은 이슈를 찾아 이 회차의 관찰(`seen`)을 적고, 없으면 새로 만듭니다. 앞 회차에 나왔던 이슈가 이번에 안 나왔으면 `gone` 으로 적습니다. 고친 뒤 같은 조건에서 사라진 것이면 `gone` 이 아니라 `resolved` 입니다. 새 이슈의 제목과 본문은 [genalyzer/record.md](genalyzer/record.md) 6단계의 모양("~해야 하는데 ~했습니다", 기댓값·실측값·원인·확인 한 줄씩)으로 씁니다. 이슈 글에는 [genalyzer/record.md](genalyzer/record.md) 6-0 대로 근거 블록을 끼웁니다. 새 이슈 본문과 관찰 댓글에는 계기가 된 오류 로그(`log` 블록)나 문제 구간의 지표 인용(`<lg-quote>`), 원인 댓글에는 원인 코드 블록, 조치 댓글에는 고친 diff 블록, 확인 댓글에는 전후를 겹친 인용입니다. 수집 지표 밖의 화면은 `save_issue_image` 에 `inline=true` 로 올리고 `<lg-image>` 로 끼웁니다.
 - 이슈의 단계: 이번 차례에 Claude 가 원인을 찾았거나 고쳤거나 고친 것을 확인했으면 [genalyzer/record.md](genalyzer/record.md) 6-1 대로 이슈의 단계(원인 파악, 이슈 조치, 해결 확인)를 직접 옮기고 단계 글을 남깁니다. 관찰만 적고 "이슈 등록"에 두지 않습니다(사용자 결정 2026-12-09).

@@ -45,6 +45,8 @@
    1. **회차를 찾습니다.** `list_runs` 에서 구간이 `run.md` 의 시작·종료와 겹치는 회차를 찾습니다. 이미 만들어져 있을 수 있습니다. 없으면 `save_run` 에 `run_id` 없이 만듭니다. 이름은 허브 태스크 이름, 구간은 `run.md` 의 UTC 시각에 `+00:00` 을 붙여 줍니다. 허브 태스크면 `hub_task_no` 와, 허브 `get_task_detail` 의 `arguments` 를 그대로 옮긴 `conditions` 도 같이 줍니다. 에이전트마다 태스크를 따로 걸어 한 회차가 허브 태스크 여럿이면(같은 시각에 194, 195 를 건 경우) 회차는 하나만 만들고 `hub_task_no` 대신 `hub_task_nos` 에 번호를 모두 넣습니다(`[194, 195]`). 표시 번호가 `194,195` 가 됩니다. 이름에는 번호를 붙이지 않습니다 (2026-10-28 사용자 지적). 돌려준 `summary.seriesPoints` 가 0 이면 지표를 뜨지 못한 것이니 멈추고 알립니다.
    2. **의도를 씁니다.** 비어 있을 때만 `save_run` 의 `intent` 로 씁니다. `run.md` 의 목적과 조건(서버 기준 유저 수, 길이, 빌드, 프로파일 여부)을 한 문단으로, 이전 회차는 `#번호`(LoadGenalyzer 회차 번호)로 겁니다. 사람이 적어 둔 의도는 덮지 않습니다.
    3. **보고서를 올립니다.** `save_run` 의 `report` 에 보고서 HTML 본문을, `result` 에 판정 한 줄과 핵심 숫자를 담은 한두 문장을 넣습니다(2026-12-09, 예전 칸 `conclusion` 이 도구에서 빠져 하늘보리 #206~#210 은 결과 한 줄만 남았습니다).
+      - `result` 는 [genalyzer/record.md](../genalyzer/record.md) 4번대로 씁니다.
+      - 보고서 본문(`report`, `report.md`, PageDrive 의 `report.html`)에는 `I-n` 을 쓰지 않습니다. 보고서는 밖으로 나가는 문서이고 칩도 되지 않아 번호만 덩그러니 남습니다. 이슈는 이름으로 적습니다.
       - 보고서 HTML 은 `report.md` 를 `save_run` 도구 설명의 모양(표지 `hub-hero`, 절 `hub-section`, 표 `hub-tbl`, 지표 차트 `<lg-chart>`)으로 옮긴 본문입니다. `render-report.js` 가 만든 `report.html` 은 PageDrive 용 전체 페이지라 그대로 넣지 않습니다.
       - 처음 올릴 때는 `report_id` 를 비우고, 고쳐 올릴 때는 `get_run` 의 `reports[].id` 를 줍니다. 빠뜨리면 보고서가 하나 더 생깁니다. 여러 회차에 걸친 분석은 `report_runs` 로 잇습니다.
       - 올린 뒤 `get_run` 의 `reports` 에 그 제목이 있는지 봅니다.
