@@ -55,7 +55,9 @@ numbers:
   gc_gen2: 11
   idle_tick_ms: 1.2                # 유저 0 일 때(회차 앞뒤 줄)의 틱 평균. 회차끼리 바닥을 견주는 값 (질의 11)
   idle_ws_mb: 359.6                # 유저 0 일 때의 작업 집합 최소. 회차 뒤에 돌아오는지 보는 값 (질의 11)
-  server_started_kst: "2026-09-23 10:18:19"
+  server_builds:                   # 서버(host, mode)마다 구간 앞 마지막 기동 (질의 1)
+    - { host: g01, mode: Game, build: 90af071, started_kst: "2026-09-23 10:18:19" }
+    - { host: g01, mode: Login, build: bd17bf7, started_kst: "2026-09-23 10:18:20" }
 window_used: ["2026-09-23T04:21:30Z", "2026-09-23T04:30:30Z"]
 unread: []
 ---

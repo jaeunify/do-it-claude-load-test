@@ -10,15 +10,16 @@
 ## 1. 빌드와 조건
 
 ```sql
--- 구간 앞의 마지막 서버 기동. 두 줄이면 구간 안에서 재시작한 것입니다 (두 번째 질의로 확인)
-select to_char(ts at time zone 'Asia/Seoul','YYYY-MM-DD HH24:MI:SS') kst, data->>'buildVersion' build, data->>'builtAt' built_at, data->>'mode' mode
-from server_log where app='Host' and evt='app.start' and ts < :TO order by ts desc limit 2;
+-- 서버(host, mode)마다 구간 앞의 마지막 기동. run.md 의 server_builds 로 옮깁니다. 한 장비에 로그인과 게임 서버가 같이 떠 mode 로 나눕니다
+select distinct on (host, mode) host, coalesce(data->>'mode', app) mode, data->>'buildVersion' build, data->>'builtAt' built_at,
+       to_char(ts at time zone 'Asia/Seoul','YYYY-MM-DD HH24:MI:SS') started_kst
+from (select host, app, data, ts from server_log where evt='app.start' and ts < :TO and ts > :TO::timestamptz - interval '60 days') s
+order by host, mode, ts desc;
 
 -- 구간 안에서 서버가 다시 떴나 (있으면 프로세스가 죽었던 것입니다. 덤프 분석으로)
 select count(*) restarts from server_log where app='Host' and evt='app.start' and ts between :FROM and :TO;
 
--- LoadGen 빌드와 최종 적용 조건 (source = 'args' 가 허브가 덧씌운 뒤의 값)
-select host, data->>'buildVersion' build from loadgen_log where evt='app.start' and ts between :FROM and :TO and data->>'buildVersion' is not null;
+-- LoadGen 최종 적용 조건 (source = 'args' 가 허브가 덧씌운 뒤의 값). 봇 버전은 run.md 의 loadgen_build 를 씁니다
 select host, data->>'user_count' users, data->>'scenario_path' scenario, data->>'rampup_step' step, data->>'rampup_interval' interval_ms, data->>'duration_min' duration, data->>'runner_loop' loop
 from loadgen_log where evt='config.loaded' and data->>'source'='args' and ts between :FROM and :TO;
 ```

@@ -64,6 +64,7 @@
 - `hub_task_no`: 허브 번호(꼭). 에이전트마다 따로 건 테스트 여럿이면 `hub_task_nos`
 - `scenario`: `scenario_path` 의 파일 이름
 - `intent`: 3단계 의도
+- `loadgen_build`: [hub/hub.md](../hub/hub.md) 0단계에서 정한 봇 버전. 꼭 넣습니다([genalyzer/create-test.md](create-test.md) 4단계).
 - 이어서 `save_run(run_id=summary.id, conditions=...)` 로 조건을 적습니다. 값은 `arguments` 를 **그대로** 옮기고, 에이전트마다 다른 키만 `host` 를 붙입니다([genalyzer/create-test.md](create-test.md) 5단계와 같음).
 
 `summary.seriesPoints` 는 이때 0 이거나 적어도 괜찮습니다. 끝나기 전이라 그렇습니다. 뷰어가 거절하면(같은 허브 번호가 이미 기록됨 등) 메시지를 보이고 멈춥니다.
@@ -90,7 +91,7 @@
 1. 종료 시각을 정합니다. 허브 `get_task_detail` 의 `completedAt` 이 정본입니다. 허브가 아직 `Running` 인데 사용자가 멈췄다고 하면(봇이 죽음 등) 사용자가 말한 시각이나 지금을 쓰고, 그 시각을 사용자에게 보입니다.
 2. `announce(project, kind="end", at=종료 시각, message=까닭, run_id)` 로 알립니다. 예정대로 끝났으면 `message` 는 비우고, 중간에 멈췄으면 "중간에 멈춤: 로그인 DB 연결 거절" 처럼 까닭 한 줄을 씁니다. 허브 상태가 `Canceled`, `Failed`, `PartiallyFailed` 면 그 상태를 까닭에 넣습니다.
 3. 실제 종료가 예정 종료와 1분 넘게 다르면 `save_run(project, run_id, ended_at=종료 시각)` 로 회차 구간을 고칩니다. 뷰어가 그 구간으로 지표를 다시 뜹니다.
-4. 구간을 고치지 않았으면 `collect_run(project, run_id)` 로 지표를 다시 떠서 뒤쪽 빈 값을 채웁니다.
+4. 구간을 고치지 않았으면 따로 할 일이 없습니다. 뷰어가 테스트가 끝난 뒤 스스로 다시 떠서 뒤쪽 빈 값을 채웁니다(허브에 이은 회차는 구간 끝도 허브 종료 시각으로 맞춥니다).
 5. 사용자에게 종료 시각(KST), 까닭, 구간을 고쳤는지, 회차 주소를 알립니다.
 
 종료를 알리지 못해도 뷰어는 예정 종료에서 10분 뒤 알린 테스트를 예정 종료 시각으로 닫습니다. 그래도 회차 구간은 고쳐지지 않으니 3단계는 꼭 합니다.

@@ -18,9 +18,9 @@ user_count_total: 400        # 서버 기준 유저 수(user_count × 에이전�
 scenario_path: scenario.json # 요청에서 받은 값. 2026-09-28 부터 필수라 null 이 아닙니다. 분석 문서가 config.loaded 로 맞는지 확인합니다
 scenario_note: null          # 그 시나리오의 태스크 순서 한 줄. 보고서 1장에 그대로 실립니다
 rampup: null                 # 같습니다
-server_build: null           # 분석 문서가 app.start 의 buildVersion 으로 채웁니다
-server_started_kst: null     # 같은 곳의 시각. 같은 프로세스에서 이어 돈 회차인지 보고서 문서가 이것으로 가립니다
-loadgen_build: null          # 같습니다
+server_builds: []            # 서버(host, mode)마다 구간 앞 마지막 기동의 빌드와 시각. 분석 문서가 서버 app.start 로 채웁니다. 기동 시각으로 같은 프로세스에서 이어 돈 회차인지 보고서 문서가 가립니다
+                             # 예: [{host: g01, mode: Game, build: 90af071, started_kst: "2026-12-15 08:30:40"}, {host: g01, mode: Login, build: bd17bf7, started_kst: "2026-12-15 08:30:41"}]
+loadgen_build: null          # 배포한 봇 버전. 회차를 걸 때 적습니다
 mysql_capture: started       # started: capture_start 만 부름 | true: capture_stop 까지 부름 | false: MCP 가 안 붙어 못 자름
 profile_session: null        # 프로파일을 받은 회차면 ssh:<taskNo>-1,<taskNo>-2 (trace-remote.sh plan). 없으면 null. 보고서 문서가 trace-remote.sh fetch 로 받아 옵니다
 host_session: null           # 장비 측정을 받은 회차면 ssh:<taskNo> (host-remote.sh start). 보고서 문서가 host-remote.sh fetch 로 받아 옵니다

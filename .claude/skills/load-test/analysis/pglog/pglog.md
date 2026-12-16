@@ -25,7 +25,7 @@
 ## 절차
 
 1. `references/queries.md` 와 `references/rules.md` 를 엽니다. 기억으로 질의를 짓지 않습니다.
-2. **빌드를 확인합니다** (질의 1). 구간 앞의 마지막 서버 `app.start` 와 구간 안의 LoadGen `app.start`, `config.loaded`(source `args`) 를 읽어 `run.md` 의 `server_build`, `loadgen_build`, `scenario_path`, `rampup` 을 채웁니다. 무엇이 실려 있는지 모르면 나머지의 전제가 틀립니다.
+2. **빌드를 확인합니다** (질의 1). 구간 앞의 마지막 서버 `app.start` 와 구간 안의 LoadGen `config.loaded`(source `args`) 를 읽어 `run.md` 의 `server_builds`(서버 host, mode 마다 빌드와 기동 시각), `scenario_path`, `rampup` 을 채웁니다. 한 장비에 로그인과 게임 서버가 같이 뜨므로 서버마다 따로 적습니다. 봇 버전은 회차를 걸 때 적은 `run.md` 의 `loadgen_build` 를 씁니다. LoadGen `app.start` 의 `buildVersion` 은 봇 버전이 아닐 수 있어 읽지 않습니다. 무엇이 실려 있는지 모르면 나머지의 전제가 틀립니다.
 3. **서버 로그의 Error, Fatal, Warning 을 봅니다** (질의 2). 있으면 그것이 주인공입니다. 없으면 "서버는 정상" 이 판정의 축입니다. `evt` 가 비어 있는 줄은 SuperSocket 프레임워크 로그이니 뺍니다.
 4. **LoadGen Error 를 이벤트·태스크·사유별로 세고 분류합니다** (질의 3, 4). 건수, 서로 다른 유저 수, 첫 발생 시각, 그 뒤 구간 안에서 시나리오를 끝낸 유저 수를 한 표에 놓고 `rules.md` 의 규칙 넷을 차례로 적용합니다.
 5. **실패율을 냅니다** (질의 5). 들어온 유저(`game.character_select` 를 한 서로 다른 유저), 완주(`EndScenario`), 실패(`Failed`)입니다. 실패는 마지막 태스크별로 나눕니다.

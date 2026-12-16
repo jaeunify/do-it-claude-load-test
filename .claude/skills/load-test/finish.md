@@ -7,7 +7,7 @@
 | 단계 | 하는 문서 | 하는 것 |
 |---|---|---|
 | 1 | [hub/hub.md](hub/hub.md) 8단계 | MySQL 통계 닫기, `run.md` 구간과 상태 채우기 |
-| 2 | [genalyzer/alert.md](genalyzer/alert.md) 6단계 | `announce` 종료 알림, 회차 `ended_at` 고치기나 `collect_run` |
+| 2 | [genalyzer/alert.md](genalyzer/alert.md) 6단계 | `announce` 종료 알림, 필요하면 회차 `ended_at` 고치기 |
 | 3 | [report/report.md](report/report.md) | 분석 문서 돌리기, 판정 한 줄, 보고서, LoadGenalyzer 의도·결론·메모, PageDrive |
 | 4 | [genalyzer/record.md](genalyzer/record.md) 4, 6단계 | 결과 한두 문장, 판정, 이슈 관찰 |
 
@@ -41,7 +41,7 @@
 [genalyzer/alert.md](genalyzer/alert.md) 6단계를 따릅니다.
 
 - `announce(kind="end", at=completedAt, run_id)`. 중간에 멈췄거나 상태가 `Completed` 가 아니면 `message` 에 "중간에 멈춤: <까닭>" 을 씁니다. 까닭을 모르면 허브 상태와 `errorMessage` 를 그대로 씁니다.
-- 실제 종료가 예정과 1분 넘게 다르면 `save_run(run_id, ended_at=completedAt)` 로 구간을 고칩니다(지표를 다시 뜹니다). 아니면 `collect_run` 으로 뒤쪽 빈 지표를 채웁니다.
+- 실제 종료가 예정과 1분 넘게 다르면 `save_run(run_id, ended_at=completedAt)` 로 구간을 고칩니다(지표를 다시 뜹니다). 고치지 않아도 뷰어가 끝난 뒤 스스로 다시 떠서 뒤쪽 빈 지표를 채우니 `collect_run` 은 부르지 않습니다.
 - 프로젝트의 `prometheusMode`(또는 `grafanaMode`)가 `pc` 면 뷰어가 지표를 뜨지 않습니다. `get_metric_config` 의 지표마다 PC 에서 그 Prometheus 의 `query_range`(Grafana 면 자빅스 API)로 회차 구간을 떠서 `collect_run(series=..., provenance="copy")` 로 넣습니다. 넣은 뒤 `get_run` 의 지표 점이 0 이 아닌지 봅니다. 프로젝트에 지표가 하나도 없으면 그 사실을 결과에 적고 사용자에게 알립니다([genalyzer/create-project.md](genalyzer/create-project.md) 2-1 로 만들 것을 권함).
 - 사용자의 "멈췄어"나 테스트 시작 요청이 이 종료 기록의 동의입니다. 따로 묻지 않습니다.
 
